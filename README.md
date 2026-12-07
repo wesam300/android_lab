@@ -252,5 +252,3 @@ unchanged because no widget ever imports `shared_preferences` directly.
 applied natively in `MainActivity.kt` through a `MethodChannel`, so screenshots
 and screen recording are blocked while Lab 3 or Lab 6 is on top, and released
 as soon as you leave those screens.
-#   a n d r o i d _ l a b  
- 

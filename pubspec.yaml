@@ -1,0 +1,42 @@
+name: android_labs_hub
+description: "Android Labs Hub - a single Flutter app that reimplements Android Labs 3-6."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Localization (counterpart of Android strings.xml).
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
+  cupertino_icons: ^1.0.8
+
+  # State management (Android ViewModel/LiveData counterpart).
+  flutter_riverpod: ^2.6.1
+  # Navigation (counterpart of Intent / Activity transitions).
+  go_router: ^16.0.0
+  # Data persistence (counterpart of SharedPreferences / Internal Storage).
+  shared_preferences: ^2.5.0
+  path_provider: ^2.1.0
+  path: ^1.9.0
+  sqflite: ^2.4.0
+  # Opening URLs (counterpart of an implicit Intent with ACTION_VIEW).
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  # FFI implementation so sqflite unit tests can run on the host machine.
+  sqflite_common_ffi: ^2.3.0
+
+flutter:
+  uses-material-design: true
+  # Texts are generated from .arb files (counterpart of res/values/strings.xml).
+  generate: true

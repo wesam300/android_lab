@@ -1,0 +1,8 @@
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-dir: lib/l10n/generated
+nullable-getter: false
+# Escapes ICU syntax with single quotes so code snippets like
+# supportFragmentManager.commit { replace() } can appear literally.
+use-escaping: true
