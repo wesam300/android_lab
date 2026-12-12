@@ -135,8 +135,15 @@
   "lab4Subtitle": "Intent ↔ Navigator arguments",
   "lab4Screen1": "Screen 1",
   "lab4Screen2": "Screen 2",
+  "lab4Screen3": "Screen 3",
   "lab4Field1": "First text (data from the Intent)",
   "lab4Field2": "Second text (extra field required by the assignment)",
+  "lab4FieldCity": "City (sent to Screen 3)",
+  "lab4CityTitle": "City received",
+  "lab4CityName": "Saint Petersburg",
+  "lab4EmptyCity": "Type a city name before sending to Screen 3.",
+  "lab4TargetLabel": "Send the extras to:",
+  "lab4SendTo3": "Send to Screen 3",
   "lab4Send": "Send",
   "lab4SendBack": "Send back",
   "lab4Exit": "Exit",
@@ -182,13 +189,15 @@
   "lab5HidePassword": "Hide password",
   "lab5Name": "Name",
   "lab5Age": "Age",
+  "lab5City": "City",
   "lab5ProfileTitle": "Saved profile",
-  "lab5ProfileEmpty": "Enter a name and an age, then restart the app to see them here.",
-  "lab5Profile": "Name: {name}, Age: {age}",
+  "lab5ProfileEmpty": "Enter a name, an age and a city, then restart the app to see them here.",
+  "lab5Profile": "Name: {name}, Age: {age}, City: {city}",
   "@lab5Profile": {
     "placeholders": {
       "name": { "type": "String" },
-      "age": { "type": "String" }
+      "age": { "type": "String" },
+      "city": { "type": "String" }
     }
   },
   "lab5AgeInvalid": "Age must be a whole number.",

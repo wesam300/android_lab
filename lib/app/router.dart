@@ -14,6 +14,7 @@ import '../features/lab3_fragments/study/lab3_study_screen.dart';
 import '../features/lab4_intent/lab4_arguments.dart';
 import '../features/lab4_intent/lab4_screen1.dart';
 import '../features/lab4_intent/lab4_screen2.dart';
+import '../features/lab4_intent/lab4_screen3.dart';
 import '../features/lab4_intent/study/lab4_study_screen.dart';
 import '../features/lab5_files_prefs/lab5_screen.dart';
 import '../features/lab5_files_prefs/study/lab5_study_screen.dart';
@@ -109,6 +110,17 @@ GoRouter buildRouter() => GoRouter(
           pageBuilder: (BuildContext c, GoRouterState s) => _fadePage(
             state: s,
             child: Lab4Screen2(
+              arguments: s.extra is Lab4Arguments
+                  ? s.extra! as Lab4Arguments
+                  : null,
+            ),
+          ),
+        ),
+        GoRoute(
+          path: Routes.lab4Screen3,
+          pageBuilder: (BuildContext c, GoRouterState s) => _fadePage(
+            state: s,
+            child: Lab4Screen3(
               arguments: s.extra is Lab4Arguments
                   ? s.extra! as Lab4Arguments
                   : null,

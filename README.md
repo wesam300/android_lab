@@ -60,12 +60,16 @@ per-lab Hero icons, a **Done** badge for labs you already opened, a link to
   `commit { replace() } ↔ setState`, `FragmentManager ↔ state management`.
 
 ### Lab 4 · Intent Extras — `lib/features/lab4_intent/`
-* **Screen 1 → Screen 2** with Navigator route arguments (the
+* **Screen 1 → Screen 2 or Screen 3** with Navigator route arguments (the
   `intent.putExtra` counterpart). Two input fields, the **extra field is
   mandatory** — an empty input shows a `SnackBar` instead of navigating.
+* **Destination chips**: choose which screen receives the data — Screen 2 or
+  the new **Screen 3** (city screen).
+* **Screen 3** (new): shows all three extras plus the **city** (`Saint
+  Petersburg` default), with a big city banner and a value-return field.
 * **Screen 2** displays both texts, plus a field that returns a value with
   `Navigator.pop(result)` (the `setResult` + `finish()` counterpart).
-* **Exit** button on Screen 2.
+* **Exit** button on Screen 2 and Screen 3.
 * Screen 2 also shows the group students.
 * **"Open GitHub Repo"** `url_launcher` button; the URL is read from Settings.
 * Data-flow strip diagram: `putExtra → route arguments → pop(result) →
@@ -78,8 +82,10 @@ per-lab Hero icons, a **Done** badge for labs you already opened, a link to
 * **Passview** password field with show/hide — auto-saved while typing and
   auto-filled when the screen opens (including after returning from the
   background).
-* **Name / Age** card with safe `int` parsing (invalid age → inline error, the
-  value is never stored as a broken int).
+* **Name / Age / City** card with safe `int` parsing (invalid age → inline
+  error, the value is never stored as a broken int). The new **City** field
+  auto-saves to `SharedPreferences` under `keyProfileCity` and shows up in the
+  saved-profile preview.
 * **Password-protected confidential area**: correct password unlocks it,
   wrong password shows a clear message **and a shake animation**.
 * Group students shown on screen.
@@ -211,7 +217,8 @@ Tests included:
 | `test/password_service_test.dart` | default `admin`, change, verify, blank/whitespace handling |
 | `test/lab2_widget_test.dart` | correct login opens the Second screen, wrong/empty input decrements attempts, 3 failures block the button |
 | `test/lab3_widget_test.dart` | First/Second fragment replacement + the extra Toggle |
-| `test/lab4_widget_test.dart` | extras passed to Screen 2, value returned to Screen 1, mandatory field |
+| `test/lab4_widget_test.dart` | extras passed to Screen 2/3, value returned to Screen 1, city extra + mandatory city |
+| `test/lab5_widget_test.dart` | saved profile has a City field that persists to SharedPreferences |
 | `test/overflow_test.dart` | every screen rendered in EN and RU at 320 px width — no horizontal overflow |
 | `test/widget_test.dart` | home screen renders the five lab cards |
 

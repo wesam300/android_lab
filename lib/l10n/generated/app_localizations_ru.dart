@@ -372,10 +372,32 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lab4Screen2 => 'Экран 2';
 
   @override
+  String get lab4Screen3 => 'Экран 3';
+
+  @override
   String get lab4Field1 => 'Первый текст (данные из Intent)';
 
   @override
   String get lab4Field2 => 'Второй текст (обязательное поле по заданию)';
+
+  @override
+  String get lab4FieldCity => 'Город (отправляется на экран 3)';
+
+  @override
+  String get lab4CityTitle => 'Полученный город';
+
+  @override
+  String get lab4CityName => 'Санкт-Петербург';
+
+  @override
+  String get lab4EmptyCity =>
+      'Введите название города перед отправкой на экран 3.';
+
+  @override
+  String get lab4TargetLabel => 'Отправить данные на:';
+
+  @override
+  String get lab4SendTo3 => 'Отправить на экран 3';
 
   @override
   String get lab4Send => 'Отправить';
@@ -503,15 +525,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lab5Age => 'Возраст';
 
   @override
+  String get lab5City => 'Город';
+
+  @override
   String get lab5ProfileTitle => 'Сохранённый профиль';
 
   @override
   String get lab5ProfileEmpty =>
-      'Введите имя и возраст, затем перезапустите приложение, чтобы увидеть их здесь.';
+      'Введите имя, возраст и город, затем перезапустите приложение, чтобы увидеть их здесь.';
 
   @override
-  String lab5Profile(String name, String age) {
-    return 'Имя: $name, возраст: $age';
+  String lab5Profile(String name, String age, String city) {
+    return 'Имя: $name, возраст: $age, город: $city';
   }
 
   @override

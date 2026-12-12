@@ -40,6 +40,7 @@ class _Lab5ScreenState extends ConsumerState<Lab5Screen>
   final TextEditingController _passview = TextEditingController();
   final TextEditingController _name = TextEditingController();
   final TextEditingController _age = TextEditingController();
+  final TextEditingController _city = TextEditingController();
   final TextEditingController _confidential = TextEditingController();
   final TextEditingController _lockInput = TextEditingController();
 
@@ -63,6 +64,7 @@ class _Lab5ScreenState extends ConsumerState<Lab5Screen>
     _passview.text = _passwordService.currentPassword;
     _name.text = _prefs.readString(AppConstants.keyProfileName) ?? '';
     _age.text = _prefs.readString(AppConstants.keyProfileAge) ?? '';
+    _city.text = _prefs.readString(AppConstants.keyProfileCity) ?? '';
     _confidential.text = _prefs.readString(AppConstants.keyConfidential) ?? '';
   }
 
@@ -82,6 +84,7 @@ class _Lab5ScreenState extends ConsumerState<Lab5Screen>
     _passview.dispose();
     _name.dispose();
     _age.dispose();
+    _city.dispose();
     _confidential.dispose();
     _lockInput.dispose();
     super.dispose();
@@ -155,7 +158,9 @@ class _Lab5ScreenState extends ConsumerState<Lab5Screen>
   }
 
   bool get _hasProfile =>
-      _name.text.trim().isNotEmpty || _age.text.trim().isNotEmpty;
+      _name.text.trim().isNotEmpty ||
+      _age.text.trim().isNotEmpty ||
+      _city.text.trim().isNotEmpty;
 
   void _onProfileChanged() {
     _debounce(() async {
@@ -168,6 +173,7 @@ class _Lab5ScreenState extends ConsumerState<Lab5Screen>
       setState(() => _ageError = null);
       await _prefs.writeString(AppConstants.keyProfileName, _name.text.trim());
       await _prefs.writeString(AppConstants.keyProfileAge, ageText);
+      await _prefs.writeString(AppConstants.keyProfileCity, _city.text.trim());
     });
   }
 
@@ -352,6 +358,13 @@ class _Lab5ScreenState extends ConsumerState<Lab5Screen>
                     ),
                   ],
                 ),
+                const SizedBox(height: 10),
+                AppTextField(
+                  label: l10n.lab5City,
+                  controller: _city,
+                  hint: l10n.lab4CityName,
+                  onChanged: (_) => _onProfileChanged(),
+                ),
                 if (_ageError != null) ...<Widget>[
                   const SizedBox(height: 6),
                   Text(
@@ -372,6 +385,7 @@ class _Lab5ScreenState extends ConsumerState<Lab5Screen>
                         ? l10n.lab5Profile(
                             _name.text.trim().isEmpty ? '—' : _name.text.trim(),
                             _age.text.trim().isEmpty ? '—' : _age.text.trim(),
+                            _city.text.trim().isEmpty ? '—' : _city.text.trim(),
                           )
                         : l10n.lab5ProfileEmpty,
                     style: TextStyle(

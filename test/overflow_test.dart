@@ -108,6 +108,16 @@ void main() {
           secondText: 'Второй обязательный текст',
         ),
       );
+      await check(
+        tester,
+        container,
+        Routes.lab4Screen3,
+        const Lab4Arguments(
+          firstText: 'Первый текст из Screen 1',
+          secondText: 'Второй обязательный текст',
+          city: 'Санкт-Петербург',
+        ),
+      );
       await check(tester, container, Routes.lab4Study, null);
 
       await check(tester, container, Routes.lab5, null);

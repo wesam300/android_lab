@@ -135,8 +135,15 @@
   "lab4Subtitle": "Intent ↔ аргументы Navigator",
   "lab4Screen1": "Экран 1",
   "lab4Screen2": "Экран 2",
+  "lab4Screen3": "Экран 3",
   "lab4Field1": "Первый текст (данные из Intent)",
   "lab4Field2": "Второй текст (обязательное поле по заданию)",
+  "lab4FieldCity": "Город (отправляется на экран 3)",
+  "lab4CityTitle": "Полученный город",
+  "lab4CityName": "Санкт-Петербург",
+  "lab4EmptyCity": "Введите название города перед отправкой на экран 3.",
+  "lab4TargetLabel": "Отправить данные на:",
+  "lab4SendTo3": "Отправить на экран 3",
   "lab4Send": "Отправить",
   "lab4SendBack": "Отправить назад",
   "lab4Exit": "Выход",
@@ -182,13 +189,15 @@
   "lab5HidePassword": "Скрыть пароль",
   "lab5Name": "Имя",
   "lab5Age": "Возраст",
+  "lab5City": "Город",
   "lab5ProfileTitle": "Сохранённый профиль",
-  "lab5ProfileEmpty": "Введите имя и возраст, затем перезапустите приложение, чтобы увидеть их здесь.",
-  "lab5Profile": "Имя: {name}, возраст: {age}",
+  "lab5ProfileEmpty": "Введите имя, возраст и город, затем перезапустите приложение, чтобы увидеть их здесь.",
+  "lab5Profile": "Имя: {name}, возраст: {age}, город: {city}",
   "@lab5Profile": {
     "placeholders": {
       "name": { "type": "String" },
-      "age": { "type": "String" }
+      "age": { "type": "String" },
+      "city": { "type": "String" }
     }
   },
   "lab5AgeInvalid": "Возраст должен быть целым числом.",

@@ -183,7 +183,7 @@ lib/
 <tr><td><code>/settings</code></td><td><code>SettingsScreen</code></td></tr>
 <tr><td><code>/lab2</code> · <code>/lab2/success</code> · <code>/lab2/study</code></td><td><code>Lab2Screen</code> · <code>Lab2SuccessScreen</code> · <code>Lab2StudyScreen</code></td></tr>
 <tr><td><code>/lab3</code> · <code>/lab3/study</code></td><td><code>Lab3Screen</code> · <code>Lab3StudyScreen</code></td></tr>
-<tr><td><code>/lab4</code> · <code>/lab4/screen2</code> · <code>/lab4/study</code></td><td><code>Lab4Screen1</code> · <code>Lab4Screen2</code> · <code>Lab4StudyScreen</code></td></tr>
+<tr><td><code>/lab4</code> · <code>/lab4/screen2</code> · <code>/lab4/screen3</code> · <code>/lab4/study</code></td><td><code>Lab4Screen1</code> · <code>Lab4Screen2</code> · <code>Lab4Screen3</code> · <code>Lab4StudyScreen</code></td></tr>
 <tr><td><code>/lab5</code> · <code>/lab5/study</code></td><td><code>Lab5Screen</code> · <code>Lab5StudyScreen</code></td></tr>
 <tr><td><code>/lab6</code> · <code>/lab6/study</code></td><td><code>Lab6Screen</code> · <code>Lab6StudyScreen</code></td></tr>
 </table>
@@ -373,6 +373,18 @@ lib/
 <span class="c">// _exit() → context.pop() بدون نتيجة ← finish() بدون setResult</span>
 </pre>
 </div>
+
+<h3>6.3 الشاشة 3 — <code>Lab4Screen3</code> — <code>lab4_screen3.dart</code> (جديد)</h3>
+<div class="card">
+<p><strong>الغرض:</strong> شاشة ثالثة تستقبل نفس الـ extras وتعرض <strong>اسم المدينة</strong> (Saint Petersburg) — تُفتح من الشاشة 1 عبر أزرار الاختيار «Screen 2 / Screen 3».</p>
+<table>
+<tr><th>العنصر</th><th>السطر</th><th>السلوك</th></tr>
+<tr><td>عرض الـ extras الثلاثة (نصان + مدينة)</td><td>97–112</td><td><code>_ReceivedTile(index: 3, value: args.city!)</code></td></tr>
+<tr><td>بانر المدينة الكبير</td><td>115–137</td><td><code>args.city ?? l10n.lab4CityName</code> («Санкт-Петербург»)</td></tr>
+<tr><td><strong>زر Send back</strong></td><td>140–145 ← الدالة 44</td><td><code>_sendBack()</code> → <code>context.pop(result)</code></td></tr>
+<tr><td><strong>زر Exit</strong></td><td>150–153 ← الدالة 57</td><td><code>_exit()</code> → <code>context.pop()</code></td></tr>
+</table>
+</div>
 </div>
 
 <div class="card">
@@ -389,7 +401,7 @@ lib/
 <tr><td><strong>زر Write</strong></td><td>245–246</td><td><code>_writeFile()</code> سطر 101 — يكتب <code>test.txt</code> ويعرض SnackBar</td><td><code>openFileOutput("test.txt")</code></td></tr>
 <tr><td><strong>زر Read</strong></td><td>250–251</td><td><code>_readFile()</code> سطر 120 — يفرّق بين <code>missing / empty / success</code></td><td><code>openFileInput("test.txt")</code></td></tr>
 <tr><td>حقل Passview + أيقونة العين</td><td>149 / 309–318</td><td><code>_onPassviewChanged</code> يحفظ تلقائياً أثناء الكتابة</td><td><code>TextWatcher → putString</code></td></tr>
-<tr><td>حقول Name / Age</td><td>160</td><td><code>_onProfileChanged</code> مع فحص أن العمر رقم صحيح (خطأ سطري <code>_ageError</code>)</td><td><code>SharedPreferences</code></td></tr>
+<tr><td>حقول Name / Age / City</td><td>160</td><td><code>_onProfileChanged</code> مع فحص أن العمر رقم صحيح (خطأ سطري <code>_ageError</code>) — المدينة تُحفظ تحت <code>keyProfileCity</code></td><td><code>SharedPreferences</code></td></tr>
 <tr><td>حفظ المعلومات السرية</td><td>174</td><td><code>_onConfidentialChanged</code></td><td><code>putString</code></td></tr>
 <tr><td><strong>زر Unlock</strong> (المنطقة المحمية)</td><td>443–444</td><td><code>_unlock()</code> سطر 185 — كلمة مرور خاطئة ← رسالة + <code>ShakeWidget</code></td><td>فحص كلمة المرور</td></tr>
 <tr><td><strong>زر Lock again</strong></td><td>498–499</td><td><code>_lock()</code> سطر 201</td><td>إعادة القفل</td></tr>

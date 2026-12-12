@@ -782,6 +782,12 @@ abstract class AppLocalizations {
   /// **'Screen 2'**
   String get lab4Screen2;
 
+  /// No description provided for @lab4Screen3.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen 3'**
+  String get lab4Screen3;
+
   /// No description provided for @lab4Field1.
   ///
   /// In en, this message translates to:
@@ -793,6 +799,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Second text (extra field required by the assignment)'**
   String get lab4Field2;
+
+  /// No description provided for @lab4FieldCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City (sent to Screen 3)'**
+  String get lab4FieldCity;
+
+  /// No description provided for @lab4CityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'City received'**
+  String get lab4CityTitle;
+
+  /// No description provided for @lab4CityName.
+  ///
+  /// In en, this message translates to:
+  /// **'Saint Petersburg'**
+  String get lab4CityName;
+
+  /// No description provided for @lab4EmptyCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a city name before sending to Screen 3.'**
+  String get lab4EmptyCity;
+
+  /// No description provided for @lab4TargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the extras to:'**
+  String get lab4TargetLabel;
+
+  /// No description provided for @lab4SendTo3.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to Screen 3'**
+  String get lab4SendTo3;
 
   /// No description provided for @lab4Send.
   ///
@@ -1028,6 +1070,12 @@ abstract class AppLocalizations {
   /// **'Age'**
   String get lab5Age;
 
+  /// No description provided for @lab5City.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get lab5City;
+
   /// No description provided for @lab5ProfileTitle.
   ///
   /// In en, this message translates to:
@@ -1037,14 +1085,14 @@ abstract class AppLocalizations {
   /// No description provided for @lab5ProfileEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Enter a name and an age, then restart the app to see them here.'**
+  /// **'Enter a name, an age and a city, then restart the app to see them here.'**
   String get lab5ProfileEmpty;
 
   /// No description provided for @lab5Profile.
   ///
   /// In en, this message translates to:
-  /// **'Name: {name}, Age: {age}'**
-  String lab5Profile(String name, String age);
+  /// **'Name: {name}, Age: {age}, City: {city}'**
+  String lab5Profile(String name, String age, String city);
 
   /// No description provided for @lab5AgeInvalid.
   ///

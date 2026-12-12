@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../app/providers.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/utils/context_extensions.dart';
+import '../../core/widgets/action_buttons.dart';
 import '../../core/widgets/app_text_field.dart';
 import '../../core/widgets/lab_scaffold.dart';
 import '../../core/widgets/section_card.dart';
@@ -27,6 +28,10 @@ class Lab4Screen1 extends ConsumerStatefulWidget {
 class _Lab4Screen1State extends ConsumerState<Lab4Screen1> {
   final TextEditingController _first = TextEditingController();
   final TextEditingController _second = TextEditingController();
+  final TextEditingController _city = TextEditingController();
+
+  /// Which screen receives the extras: 2 or 3.
+  int _target = 2;
 
   /// `textFromAct2` of the original sheet.
   String? _returnedText;
@@ -35,6 +40,7 @@ class _Lab4Screen1State extends ConsumerState<Lab4Screen1> {
   void dispose() {
     _first.dispose();
     _second.dispose();
+    _city.dispose();
     super.dispose();
   }
 
@@ -52,14 +58,21 @@ class _Lab4Screen1State extends ConsumerState<Lab4Screen1> {
       return;
     }
 
+    final String city = _city.text.trim();
+    if (_target == 3 && city.isEmpty) {
+      _snack(l10n.lab4EmptyCity);
+      return;
+    }
+
     _snack(l10n.lab4Sent);
 
     // Android: startActivity(Intent().putExtra(...)) + startActivityForResult.
     final String? result = await context.push<String>(
-      Routes.lab4Screen2,
+      _target == 3 ? Routes.lab4Screen3 : Routes.lab4Screen2,
       extra: Lab4Arguments(
         firstText: _first.text.trim(),
         secondText: _second.text.trim(),
+        city: city,
       ),
     );
 
@@ -122,7 +135,37 @@ class _Lab4Screen1State extends ConsumerState<Lab4Screen1> {
                 AppTextField(
                   label: l10n.lab4Field2,
                   controller: _second,
+                  textInputAction: TextInputAction.next,
+                ),
+                const SizedBox(height: 14),
+                AppTextField(
+                  label: l10n.lab4FieldCity,
+                  controller: _city,
+                  hint: l10n.lab4CityName,
                   onSubmitted: (_) => _send(),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  l10n.lab4TargetLabel,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: colors.onSurface,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                ActionButtons(
+                  children: <Widget>[
+                    ChoiceChip(
+                      label: Text(l10n.lab4Screen2),
+                      selected: _target == 2,
+                      onSelected: (_) => setState(() => _target = 2),
+                    ),
+                    ChoiceChip(
+                      label: Text(l10n.lab4Screen3),
+                      selected: _target == 3,
+                      onSelected: (_) => setState(() => _target = 3),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 16),
                 SizedBox(
@@ -130,7 +173,9 @@ class _Lab4Screen1State extends ConsumerState<Lab4Screen1> {
                   child: FilledButton.icon(
                     onPressed: _send,
                     icon: const Icon(Icons.near_me),
-                    label: Text(l10n.lab4Send),
+                    label: Text(
+                      _target == 3 ? l10n.lab4SendTo3 : l10n.lab4Send,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 10),

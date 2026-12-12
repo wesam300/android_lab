@@ -27,6 +27,7 @@ abstract final class AppConstants {
   static const String keyPassword = 'password';
   static const String keyProfileName = 'profileName';
   static const String keyProfileAge = 'profileAge';
+  static const String keyProfileCity = 'profileCity';
   static const String keyConfidential = 'confidentialInfo';
   static const String keyLab6ExtraKey = 'lab6ExtraKey';
   static const String keyLab6ExtraValue = 'lab6ExtraValue';
@@ -65,6 +66,7 @@ abstract final class Routes {
 
   static const String lab4 = '/lab4';
   static const String lab4Screen2 = '/lab4/screen2';
+  static const String lab4Screen3 = '/lab4/screen3';
   static const String lab4Study = '/lab4/study';
 
   static const String lab5 = '/lab5';

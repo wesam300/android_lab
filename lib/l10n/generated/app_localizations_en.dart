@@ -372,11 +372,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lab4Screen2 => 'Screen 2';
 
   @override
+  String get lab4Screen3 => 'Screen 3';
+
+  @override
   String get lab4Field1 => 'First text (data from the Intent)';
 
   @override
   String get lab4Field2 =>
       'Second text (extra field required by the assignment)';
+
+  @override
+  String get lab4FieldCity => 'City (sent to Screen 3)';
+
+  @override
+  String get lab4CityTitle => 'City received';
+
+  @override
+  String get lab4CityName => 'Saint Petersburg';
+
+  @override
+  String get lab4EmptyCity => 'Type a city name before sending to Screen 3.';
+
+  @override
+  String get lab4TargetLabel => 'Send the extras to:';
+
+  @override
+  String get lab4SendTo3 => 'Send to Screen 3';
 
   @override
   String get lab4Send => 'Send';
@@ -503,15 +524,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lab5Age => 'Age';
 
   @override
+  String get lab5City => 'City';
+
+  @override
   String get lab5ProfileTitle => 'Saved profile';
 
   @override
   String get lab5ProfileEmpty =>
-      'Enter a name and an age, then restart the app to see them here.';
+      'Enter a name, an age and a city, then restart the app to see them here.';
 
   @override
-  String lab5Profile(String name, String age) {
-    return 'Name: $name, Age: $age';
+  String lab5Profile(String name, String age, String city) {
+    return 'Name: $name, Age: $age, City: $city';
   }
 
   @override
