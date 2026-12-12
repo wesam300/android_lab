@@ -6,10 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Widget test for Lab 3.
 ///
-/// Android counterpart: pressing the two buttons of the sheet must run
+/// Android counterpart: pressing the buttons of the sheet must run
 /// `supportFragmentManager.commit { replace(...) }`, i.e. the container shows
-/// exactly one fragment at a time. The extra "Toggle" button flips between
-/// them with a single tap.
+/// exactly one fragment at a time. The extra "Toggle" button cycles through
+/// all three fragments with a single tap.
 void main() {
   /// Gives the test a tall window so every lab screen fits without scrolling.
   void resize(WidgetTester tester) {
@@ -54,9 +54,24 @@ void main() {
 
     expect(find.text('Fragment 1'), findsOneWidget);
     expect(find.text('Fragment 2'), findsNothing);
+
+    // "Third" -> Fragment 3 (Saint Petersburg).
+    await tester.tap(find.text('Third'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Fragment 3'), findsOneWidget);
+    expect(find.text('Fragment 1'), findsNothing);
+    expect(find.text('Saint Petersburg'), findsOneWidget);
+
+    // "Second" -> back to Fragment 2.
+    await tester.tap(find.text('Second'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Fragment 2'), findsOneWidget);
+    expect(find.text('Fragment 3'), findsNothing);
   });
 
-  testWidgets('Toggle flips between both fragments in one tap',
+  testWidgets('Toggle cycles through all three fragments in one tap',
       (WidgetTester tester) async {
     resize(tester);
     await openLab3(tester);
@@ -70,7 +85,13 @@ void main() {
 
     await tester.tap(find.text('Toggle'));
     await tester.pumpAndSettle();
-    expect(find.text('Fragment 1'), findsOneWidget);
+    expect(find.text('Fragment 3'), findsOneWidget);
     expect(find.text('Fragment 2'), findsNothing);
+    expect(find.text('Saint Petersburg'), findsOneWidget);
+
+    await tester.tap(find.text('Toggle'));
+    await tester.pumpAndSettle();
+    expect(find.text('Fragment 1'), findsOneWidget);
+    expect(find.text('Fragment 3'), findsNothing);
   });
 }

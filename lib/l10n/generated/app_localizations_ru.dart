@@ -26,7 +26,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lab3Title => 'Лабораторная 3 · Фрагменты';
 
   @override
-  String get lab3CardDesc => 'Два фрагмента, переключаемых в одном экране.';
+  String get lab3CardDesc => 'Три фрагмента, переключаемых в одном экране.';
 
   @override
   String get lab4Title => 'Лабораторная 4 · Intent Extras';
@@ -290,6 +290,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lab3Second => 'Второй';
 
   @override
+  String get lab3Third => 'Третий';
+
+  @override
   String get lab3Toggle => 'Переключить';
 
   @override
@@ -297,6 +300,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get lab3Fragment2 => 'Фрагмент 2';
+
+  @override
+  String get lab3Fragment3 => 'Фрагмент 3';
 
   @override
   String get lab3Fragment1Body =>
@@ -307,12 +313,25 @@ class AppLocalizationsRu extends AppLocalizations {
       'Второй фрагмент. Одновременно к контейнеру прикреплён только один фрагмент.';
 
   @override
+  String get lab3Fragment3Body =>
+      'Третий фрагмент. Он показывает город, где находится кампус, — Санкт-Петербург.';
+
+  @override
+  String get lab3CityLabel => 'Город';
+
+  @override
+  String get lab3CityName => 'Санкт-Петербург';
+
+  @override
+  String get lab3CityNote => 'ТРЦ «Охта», 4 этажа · 259 точек доступа';
+
+  @override
   String get lab3AndroidNote =>
-      'Android: две кнопки вызывают supportFragmentManager.commit { replace(R.id.container, fragment) }.';
+      'Android: три кнопки вызывают supportFragmentManager.commit { replace(R.id.container, fragment) }.';
 
   @override
   String get lab3ToggleNote =>
-      'Кнопка «Переключить» меняет фрагменты одним нажатием.';
+      'Кнопка «Переключить» перебирает все три фрагмента одним нажатием.';
 
   @override
   String get conceptFragment => 'Фрагмент → Виджет';

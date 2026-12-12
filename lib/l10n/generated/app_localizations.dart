@@ -131,7 +131,7 @@ abstract class AppLocalizations {
   /// No description provided for @lab3CardDesc.
   ///
   /// In en, this message translates to:
-  /// **'Two fragments that switch inside one screen.'**
+  /// **'Three fragments that switch inside one screen.'**
   String get lab3CardDesc;
 
   /// No description provided for @lab4Title.
@@ -638,6 +638,12 @@ abstract class AppLocalizations {
   /// **'Second'**
   String get lab3Second;
 
+  /// No description provided for @lab3Third.
+  ///
+  /// In en, this message translates to:
+  /// **'Third'**
+  String get lab3Third;
+
   /// No description provided for @lab3Toggle.
   ///
   /// In en, this message translates to:
@@ -656,6 +662,12 @@ abstract class AppLocalizations {
   /// **'Fragment 2'**
   String get lab3Fragment2;
 
+  /// No description provided for @lab3Fragment3.
+  ///
+  /// In en, this message translates to:
+  /// **'Fragment 3'**
+  String get lab3Fragment3;
+
   /// No description provided for @lab3Fragment1Body.
   ///
   /// In en, this message translates to:
@@ -668,16 +680,40 @@ abstract class AppLocalizations {
   /// **'The second fragment. Only one fragment is attached to the container at a time.'**
   String get lab3Fragment2Body;
 
+  /// No description provided for @lab3Fragment3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The third fragment. It shows the city of the campus — Saint Petersburg.'**
+  String get lab3Fragment3Body;
+
+  /// No description provided for @lab3CityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get lab3CityLabel;
+
+  /// No description provided for @lab3CityName.
+  ///
+  /// In en, this message translates to:
+  /// **'Saint Petersburg'**
+  String get lab3CityName;
+
+  /// No description provided for @lab3CityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Okhta Mall, 4 floors · 259 access points'**
+  String get lab3CityNote;
+
   /// No description provided for @lab3AndroidNote.
   ///
   /// In en, this message translates to:
-  /// **'Android: two buttons call supportFragmentManager.commit \'{\' replace(R.id.container, fragment) \'}\'.'**
+  /// **'Android: three buttons call supportFragmentManager.commit \'{\' replace(R.id.container, fragment) \'}\'.'**
   String get lab3AndroidNote;
 
   /// No description provided for @lab3ToggleNote.
   ///
   /// In en, this message translates to:
-  /// **'The Toggle button flips between both fragments with a single tap.'**
+  /// **'The Toggle button cycles through all three fragments with a single tap.'**
   String get lab3ToggleNote;
 
   /// No description provided for @conceptFragment.

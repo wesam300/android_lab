@@ -25,7 +25,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lab3Title => 'Lab 3 · Fragments';
 
   @override
-  String get lab3CardDesc => 'Two fragments that switch inside one screen.';
+  String get lab3CardDesc => 'Three fragments that switch inside one screen.';
 
   @override
   String get lab4Title => 'Lab 4 · Intent Extras';
@@ -290,6 +290,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lab3Second => 'Second';
 
   @override
+  String get lab3Third => 'Third';
+
+  @override
   String get lab3Toggle => 'Toggle';
 
   @override
@@ -297,6 +300,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lab3Fragment2 => 'Fragment 2';
+
+  @override
+  String get lab3Fragment3 => 'Fragment 3';
 
   @override
   String get lab3Fragment1Body =>
@@ -307,12 +313,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'The second fragment. Only one fragment is attached to the container at a time.';
 
   @override
+  String get lab3Fragment3Body =>
+      'The third fragment. It shows the city of the campus — Saint Petersburg.';
+
+  @override
+  String get lab3CityLabel => 'City';
+
+  @override
+  String get lab3CityName => 'Saint Petersburg';
+
+  @override
+  String get lab3CityNote => 'Okhta Mall, 4 floors · 259 access points';
+
+  @override
   String get lab3AndroidNote =>
-      'Android: two buttons call supportFragmentManager.commit { replace(R.id.container, fragment) }.';
+      'Android: three buttons call supportFragmentManager.commit { replace(R.id.container, fragment) }.';
 
   @override
   String get lab3ToggleNote =>
-      'The Toggle button flips between both fragments with a single tap.';
+      'The Toggle button cycles through all three fragments with a single tap.';
 
   @override
   String get conceptFragment => 'Fragment → Widget';

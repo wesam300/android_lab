@@ -26,8 +26,8 @@ class Lab3Screen extends ConsumerStatefulWidget {
 }
 
 class _Lab3ScreenState extends ConsumerState<Lab3Screen> {
-  /// 0 -> Fragment 1, 1 -> Fragment 2. This single int *is* the fragment
-  /// transaction: setState replaces the container content.
+  /// 0 -> Fragment 1, 1 -> Fragment 2, 2 -> Fragment 3. This single int *is*
+  /// the fragment transaction: setState replaces the container content.
   int _currentFragment = 0;
 
   /// FLAG_SECURE is enabled automatically while this screen is visible.
@@ -48,7 +48,7 @@ class _Lab3ScreenState extends ConsumerState<Lab3Screen> {
   }
 
   void _toggleFragment() {
-    setState(() => _currentFragment = _currentFragment == 0 ? 1 : 0);
+    setState(() => _currentFragment = (_currentFragment + 1) % 3);
   }
 
   void _setFragment(int index) {
@@ -95,9 +95,11 @@ class _Lab3ScreenState extends ConsumerState<Lab3Screen> {
                   ),
                 );
               },
-              child: _currentFragment == 0
-                  ? const _FragmentOne(key: ValueKey<String>('fragment-1'))
-                  : const _FragmentTwo(key: ValueKey<String>('fragment-2')),
+              child: switch (_currentFragment) {
+                1 => const _FragmentTwo(key: ValueKey<String>('fragment-2')),
+                2 => const _FragmentThree(key: ValueKey<String>('fragment-3')),
+                _ => const _FragmentOne(key: ValueKey<String>('fragment-1')),
+              },
             ),
           ),
           const SizedBox(height: 18),
@@ -118,6 +120,12 @@ class _Lab3ScreenState extends ConsumerState<Lab3Screen> {
                 icon: Icons.looks_two_outlined,
                 selected: _currentFragment == 1,
                 onPressed: () => _setFragment(1),
+              ),
+              _FragmentButton(
+                label: context.l10n.lab3Third,
+                icon: Icons.looks_3_outlined,
+                selected: _currentFragment == 2,
+                onPressed: () => _setFragment(2),
               ),
             ],
           ),
@@ -372,6 +380,95 @@ class _FragmentTwo extends ConsumerWidget {
           const SizedBox(height: 14),
           Text(
             context.l10n.lab3Fragment2Body,
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.9),
+              height: 1.45,
+              fontSize: 13.5,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Fragment 3 - shows the campus city: Saint Petersburg.
+class _FragmentThree extends StatelessWidget {
+  const _FragmentThree({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme colors = Theme.of(context).colorScheme;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        gradient: appGradient(colors.tertiary, colors.secondary),
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              const Icon(Icons.location_city_outlined,
+                  color: Colors.white, size: 22),
+              const SizedBox(width: 10),
+              Text(
+                context.l10n.lab3Fragment3,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  context.l10n.lab3CityLabel,
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.85),
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  context.l10n.lab3CityName,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 26,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            context.l10n.lab3CityNote,
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.9),
+              height: 1.45,
+              fontSize: 13.5,
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            context.l10n.lab3Fragment3Body,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.9),
               height: 1.45,
