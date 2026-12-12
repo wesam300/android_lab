@@ -107,7 +107,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTagline.
   ///
   /// In en, this message translates to:
-  /// **'Four Android labs, one modern Flutter app'**
+  /// **'Five Android labs, one modern Flutter app'**
   String get appTagline;
 
   /// No description provided for @homeTitle.
@@ -169,6 +169,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A password-protected database list with CRUD.'**
   String get lab6CardDesc;
+
+  /// No description provided for @lab2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab 2 · Login'**
+  String get lab2Title;
+
+  /// No description provided for @lab2CardDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Three attempts to sign in — then the entrance locks.'**
+  String get lab2CardDesc;
 
   /// No description provided for @loading.
   ///
@@ -517,6 +529,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reset to defaults'**
   String get settingsReset;
+
+  /// No description provided for @lab2Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity ↔ route'**
+  String get lab2Subtitle;
+
+  /// No description provided for @lab2Authorization.
+  ///
+  /// In en, this message translates to:
+  /// **'Authorization'**
+  String get lab2Authorization;
+
+  /// No description provided for @lab2User.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get lab2User;
+
+  /// No description provided for @lab2UserHint.
+  ///
+  /// In en, this message translates to:
+  /// **'enter name'**
+  String get lab2UserHint;
+
+  /// No description provided for @lab2PasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'enter password'**
+  String get lab2PasswordHint;
+
+  /// No description provided for @lab2Login.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get lab2Login;
+
+  /// No description provided for @lab2AttemptsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempts left: {count}'**
+  String lab2AttemptsCount(int count);
+
+  /// No description provided for @lab2WrongData.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong data!'**
+  String get lab2WrongData;
+
+  /// No description provided for @lab2Blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The entrance is blocked!!!'**
+  String get lab2Blocked;
+
+  /// No description provided for @lab2LoggedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Login completed!'**
+  String get lab2LoggedIn;
+
+  /// No description provided for @lab2Success.
+  ///
+  /// In en, this message translates to:
+  /// **'You have successfully logged in!'**
+  String get lab2Success;
+
+  /// No description provided for @lab2SecondNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Android: this is the Second activity, opened by startActivity(intent) after a correct login.'**
+  String get lab2SecondNote;
+
+  /// No description provided for @lab2SecondDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Android: MainActivity checks the login and password, then runs startActivity(Intent(this, Second::class.java)). Here the same jump is context.push(Routes.lab2Success), and the back button is finish().'**
+  String get lab2SecondDetail;
+
+  /// No description provided for @lab2Logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get lab2Logout;
+
+  /// No description provided for @lab2CredentialsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo credentials: admin / admin'**
+  String get lab2CredentialsHint;
 
   /// No description provided for @lab3Subtitle.
   ///
@@ -1501,6 +1603,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'static final/const names for the database, the table and every column avoid typos, keep the schema in one place and make refactoring safe. ▸ Flutter: static const members of the DbHelper class.'**
   String get lab6A6;
+
+  /// No description provided for @lab2Q1.
+  ///
+  /// In en, this message translates to:
+  /// **'What is an Activity?'**
+  String get lab2Q1;
+
+  /// No description provided for @lab2A1.
+  ///
+  /// In en, this message translates to:
+  /// **'A single screen of the application with its own lifecycle and layout, declared in AndroidManifest.xml. ▸ Flutter: a route/page managed by Navigator or go_router.'**
+  String get lab2A1;
+
+  /// No description provided for @lab2Q2.
+  ///
+  /// In en, this message translates to:
+  /// **'What is XML?'**
+  String get lab2Q2;
+
+  /// No description provided for @lab2A2.
+  ///
+  /// In en, this message translates to:
+  /// **'A markup language that describes structured data as nested tags. ▸ Flutter: Dart code builds the same tree of objects.'**
+  String get lab2A2;
+
+  /// No description provided for @lab2Q3.
+  ///
+  /// In en, this message translates to:
+  /// **'What is XML used for in Android applications?'**
+  String get lab2Q3;
+
+  /// No description provided for @lab2A3.
+  ///
+  /// In en, this message translates to:
+  /// **'Layouts (activity_main.xml), strings, colors, dimensions and the manifest — resources kept outside the code. ▸ Flutter: .arb files for text and Dart for layouts.'**
+  String get lab2A3;
+
+  /// No description provided for @lab2Q4.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the TextView element responsible for?'**
+  String get lab2Q4;
+
+  /// No description provided for @lab2A4.
+  ///
+  /// In en, this message translates to:
+  /// **'It displays read-only text on the screen. ▸ Flutter: the Text widget.'**
+  String get lab2A4;
+
+  /// No description provided for @lab2Q5.
+  ///
+  /// In en, this message translates to:
+  /// **'Where does the Second class point to the xml responsible for its Layout?'**
+  String get lab2Q5;
+
+  /// No description provided for @lab2A5.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside onCreate through setContentView(R.layout.second_activity). ▸ Flutter: the widget returned by the route\'\'s pageBuilder.'**
+  String get lab2A5;
+
+  /// No description provided for @lab2Q6.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are the username and password stored in the application?'**
+  String get lab2Q6;
+
+  /// No description provided for @lab2A6.
+  ///
+  /// In en, this message translates to:
+  /// **'In the EditText fields (R.id.edit_user / R.id.edit_password); their text is read when the Login button is pressed. ▸ Flutter: TextEditingController.text.'**
+  String get lab2A6;
+
+  /// No description provided for @lab2Q7.
+  ///
+  /// In en, this message translates to:
+  /// **'What are val and var variables in Kotlin?'**
+  String get lab2Q7;
+
+  /// No description provided for @lab2A7.
+  ///
+  /// In en, this message translates to:
+  /// **'val declares an immutable read-only binding, var a mutable one. ▸ Flutter/Dart: final (immutable) versus var (mutable).'**
+  String get lab2A7;
+
+  /// No description provided for @lab2Q8.
+  ///
+  /// In en, this message translates to:
+  /// **'What is lateinit?'**
+  String get lab2Q8;
+
+  /// No description provided for @lab2A8.
+  ///
+  /// In en, this message translates to:
+  /// **'A promise that a non-null property will be initialized later, before its first use; accessing it earlier throws. ▸ Flutter/Dart: late final with a lazy initializer.'**
+  String get lab2A8;
 }
 
 class _AppLocalizationsDelegate

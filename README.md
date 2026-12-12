@@ -1,8 +1,8 @@
 # Android Labs Hub
 
-A single, professional Flutter application that reimplements **Android Labs 3–6**
-(Fragments, Intent Extras, Files & SharedPreferences, SQLite) as four separate
-modules opened from a card-based home screen.
+A single, professional Flutter application that reimplements **Android Labs 2–6**
+(Login with attempts, Fragments, Intent Extras, Files & SharedPreferences,
+SQLite) as five separate modules opened from a card-based home screen.
 
 Everything the lab sheets require is preserved — including the "extra tasks" —
 and every user-visible string comes from an `.arb` file (the Flutter
@@ -25,6 +25,20 @@ localization (no Arabic anywhere).
 Card grid (1/2/3 columns depending on width) with a staggered entrance,
 per-lab Hero icons, a **Done** badge for labs you already opened, a link to
 **Settings**, and one card per lab.
+
+### Lab 2 · Login — `lib/features/lab2_login/`
+* **Authorization** card with `User` + `Password` fields and a **Login** button
+  — the `MainActivity` / `edit_user` / `edit_password` / `button_login`
+  counterpart.
+* Correct credentials (**`admin` / `admin`**) show *"Login completed!"* and
+  open the **Second** screen (*"You have successfully logged in!"*), which also
+  lists the group students.
+* Wrong **or empty** input shows *"Wrong data!"*, reveals the attempts counter
+  and decrements it (`numberOfRemainingLoginAttempts`).
+* After **3 failures** the Login button and both fields are disabled and the
+  red *"The entrance is blocked!!!"* banner appears.
+* Self-test screen with the 8 questions of the lab sheet (each answer includes
+  its Flutter counterpart).
 
 ### Lab 3 · Fragments — `lib/features/lab3_fragments/`
 * **First / Second** buttons switch the content area between two fragments,
@@ -106,6 +120,8 @@ language toggle (Device default / English / Русский) — all persisted in
 |---|---|
 | `res/values/strings.xml` (+ `-ru`) | `lib/l10n/app_en.arb`, `lib/l10n/app_ru.arb` + `flutter gen-l10n` |
 | `Activity` / `FragmentActivity` | A `GoRoute` page (`lib/app/router.dart`) |
+| Login `MainActivity` + `Second` activity | `Lab2Screen` + `Lab2SuccessScreen` (`lib/features/lab2_login/`) |
+| `numberOfRemainingLoginAttempts` / locked button | `_remaining` / `_blocked` in `lab2_screen.dart` |
 | `AndroidManifest.xml` `<activity>` entries | The route table in `lib/app/router.dart` |
 | `Fragment` | A stateful widget (e.g. `_FragmentOne` / `_FragmentTwo`) |
 | `FragmentContainerView` | `AnimatedSwitcher` in `lib/features/lab3_fragments/lab3_screen.dart` |
@@ -148,6 +164,7 @@ lib/
 │   └── widgets/         # LabScaffold, SectionCard, StudyScreen, ...
 ├── features/
 │   ├── home/            # card launcher
+│   ├── lab2_login/      # + study/ (authorization with 3 attempts)
 │   ├── lab3_fragments/  # + study/
 │   ├── lab4_intent/     # + study/
 │   ├── lab5_files_prefs/# + study/
@@ -177,7 +194,7 @@ Quality gates:
 
 ```bash
 flutter analyze           # flutter_lints, must report "No issues found!"
-flutter test              # 27 tests
+flutter test              # 31 tests
 flutter build apk --release
 ```
 
@@ -187,10 +204,11 @@ Tests included:
 |---|---|
 | `test/db_helper_test.dart` | `DbHelper` schema, `onCreate`, `onUpgrade`, insert/read/update/delete/clear (`sqflite_common_ffi`) |
 | `test/password_service_test.dart` | default `admin`, change, verify, blank/whitespace handling |
+| `test/lab2_widget_test.dart` | correct login opens the Second screen, wrong/empty input decrements attempts, 3 failures block the button |
 | `test/lab3_widget_test.dart` | First/Second fragment replacement + the extra Toggle |
 | `test/lab4_widget_test.dart` | extras passed to Screen 2, value returned to Screen 1, mandatory field |
 | `test/overflow_test.dart` | every screen rendered in EN and RU at 320 px width — no horizontal overflow |
-| `test/widget_test.dart` | home screen renders the four lab cards |
+| `test/widget_test.dart` | home screen renders the five lab cards |
 
 ---
 

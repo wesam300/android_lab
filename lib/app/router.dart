@@ -6,6 +6,9 @@ import '../core/utils/context_extensions.dart';
 import '../core/widgets/lab_scaffold.dart';
 import '../core/widgets/state_views.dart';
 import '../features/home/home_screen.dart';
+import '../features/lab2_login/lab2_screen.dart';
+import '../features/lab2_login/lab2_success_screen.dart';
+import '../features/lab2_login/study/lab2_study_screen.dart';
 import '../features/lab3_fragments/lab3_screen.dart';
 import '../features/lab3_fragments/study/lab3_study_screen.dart';
 import '../features/lab4_intent/lab4_arguments.dart';
@@ -64,6 +67,23 @@ GoRouter buildRouter() => GoRouter(
           path: Routes.settings,
           pageBuilder: (BuildContext c, GoRouterState s) =>
               _fadePage(state: s, child: const SettingsScreen()),
+        ),
+
+        // --- Lab 2 ---------------------------------------------------------
+        GoRoute(
+          path: Routes.lab2,
+          pageBuilder: (BuildContext c, GoRouterState s) =>
+              _fadePage(state: s, child: const Lab2Screen()),
+        ),
+        GoRoute(
+          path: Routes.lab2Success,
+          pageBuilder: (BuildContext c, GoRouterState s) =>
+              _fadePage(state: s, child: const Lab2SuccessScreen()),
+        ),
+        GoRoute(
+          path: Routes.lab2Study,
+          pageBuilder: (BuildContext c, GoRouterState s) =>
+              _fadePage(state: s, child: const Lab2StudyScreen()),
         ),
 
         // --- Lab 3 ---------------------------------------------------------

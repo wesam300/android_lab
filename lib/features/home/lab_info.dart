@@ -24,8 +24,17 @@ class LabInfo {
   final String studyRoute;
   final List<Color> colors;
 
-  /// The four labs, fully localized.
+  /// The five labs, fully localized.
   static List<LabInfo> all(AppLocalizations l10n) => <LabInfo>[
+        LabInfo(
+          id: 'lab2',
+          title: l10n.lab2Title,
+          description: l10n.lab2CardDesc,
+          icon: Icons.login_rounded,
+          route: Routes.lab2,
+          studyRoute: Routes.lab2Study,
+          colors: const <Color>[Color(0xFF8E24AA), Color(0xFF5C6BC0)],
+        ),
         LabInfo(
           id: 'lab3',
           title: l10n.lab3Title,

@@ -13,7 +13,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appTagline =>
-      'Четыре лабораторные Android в одном современном приложении Flutter';
+      'Пять лабораторных Android в одном современном приложении Flutter';
 
   @override
   String get homeTitle => 'Лабораторные';
@@ -46,6 +46,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get lab6CardDesc => 'Список базы данных с CRUD под паролем.';
+
+  @override
+  String get lab2Title => 'Лабораторная 2 · Вход';
+
+  @override
+  String get lab2CardDesc => 'Три попытки входа — потом вход блокируется.';
 
   @override
   String get loading => 'Загрузка…';
@@ -224,6 +230,55 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsReset => 'Сбросить настройки';
+
+  @override
+  String get lab2Subtitle => 'Activity ↔ маршрут';
+
+  @override
+  String get lab2Authorization => 'Авторизация';
+
+  @override
+  String get lab2User => 'Пользователь';
+
+  @override
+  String get lab2UserHint => 'введите имя';
+
+  @override
+  String get lab2PasswordHint => 'введите пароль';
+
+  @override
+  String get lab2Login => 'Войти';
+
+  @override
+  String lab2AttemptsCount(int count) {
+    return 'Осталось попыток: $count';
+  }
+
+  @override
+  String get lab2WrongData => 'Неверные данные!';
+
+  @override
+  String get lab2Blocked => 'Вход заблокирован!!!';
+
+  @override
+  String get lab2LoggedIn => 'Вход выполнен!';
+
+  @override
+  String get lab2Success => 'Вы успешно вошли!';
+
+  @override
+  String get lab2SecondNote =>
+      'Android: это активность Second, которая открывается через startActivity(intent) после верного входа.';
+
+  @override
+  String get lab2SecondDetail =>
+      'Android: MainActivity проверяет логин и пароль и выполняет startActivity(Intent(this, Second::class.java)). Здесь тот же переход — context.push(Routes.lab2Success), а кнопка «Назад» — это finish().';
+
+  @override
+  String get lab2Logout => 'Выйти';
+
+  @override
+  String get lab2CredentialsHint => 'Демо-данные: admin / admin';
 
   @override
   String get lab3Subtitle => 'Фрагмент ↔ Виджет';
@@ -777,4 +832,60 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get lab6A6 =>
       'static final/const имена для базы, таблицы и каждого столбца исключают опечатки, держат схему в одном месте и делают рефакторинг безопасным. ▸ Flutter: static const члены класса DbHelper.';
+
+  @override
+  String get lab2Q1 => 'Что такое Activity?';
+
+  @override
+  String get lab2A1 =>
+      'Отдельный экран приложения с собственным жизненным циклом и разметкой, объявленный в AndroidManifest.xml. ▸ Flutter: маршрут/страница, которой управляют Navigator или go_router.';
+
+  @override
+  String get lab2Q2 => 'Что такое XML?';
+
+  @override
+  String get lab2A2 =>
+      'Разметочный язык, описывающий структурированные данные вложенными тегами. ▸ Flutter: дерево объектов, собираемое кодом на Dart.';
+
+  @override
+  String get lab2Q3 => 'Для чего используется XML в приложениях Android?';
+
+  @override
+  String get lab2A3 =>
+      'Разметки (activity_main.xml), строки, цвета, размеры и манифест — ресурсы вне кода. ▸ Flutter: файлы .arb для текста и Dart для макетов.';
+
+  @override
+  String get lab2Q4 => 'За что отвечает элемент TextView?';
+
+  @override
+  String get lab2A4 =>
+      'Отображает текст только для чтения. ▸ Flutter: виджет Text.';
+
+  @override
+  String get lab2Q5 => 'К какому xml-файлу разметки относится класс Second?';
+
+  @override
+  String get lab2A5 =>
+      'В onCreate через setContentView(R.layout.second_activity). ▸ Flutter: виджет, возвращаемый pageBuilder маршрута.';
+
+  @override
+  String get lab2Q6 => 'Где хранятся имя пользователя и пароль в приложении?';
+
+  @override
+  String get lab2A6 =>
+      'В полях EditText (R.id.edit_user / R.id.edit_password); их текст читается при нажатии кнопки Login. ▸ Flutter: свойство TextEditingController.text.';
+
+  @override
+  String get lab2Q7 => 'Чем отличаются переменные val и var в Kotlin?';
+
+  @override
+  String get lab2A7 =>
+      'val объявляет неизменяемую (только для чтения) переменную, var — изменяемую. ▸ Flutter/Dart: final и var.';
+
+  @override
+  String get lab2Q8 => 'Что такое lateinit?';
+
+  @override
+  String get lab2A8 =>
+      'Обещание инициализировать не-null свойство позже, до первого использования; при раннем обращении будет ошибка. ▸ Flutter/Dart: late final с ленивой инициализацией.';
 }

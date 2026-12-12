@@ -74,6 +74,23 @@ void main() {
 
       await check(tester, container, Routes.settings, null);
 
+      // Lab 2: the login form, its self-test and the success screen.
+      await check(tester, container, Routes.lab2, null);
+
+      // Three failed attempts render the error, the counter and finally
+      // the blocked state at 320 px with the long Russian labels.
+      final Finder loginButton =
+          find.widgetWithText(FilledButton, l10n.lab2Login);
+      for (int i = 0; i < 3; i++) {
+        await tapVisible(tester, loginButton);
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+      }
+      expect(tester.takeException(), isNull, reason: 'overflow in Lab 2');
+
+      await check(tester, container, Routes.lab2Study, null);
+      await check(tester, container, Routes.lab2Success, null);
+
       await check(tester, container, Routes.lab3, null);
       await tapVisible(tester, find.text(l10n.lab3Second));
       await tapVisible(tester, find.text(l10n.lab3Toggle));

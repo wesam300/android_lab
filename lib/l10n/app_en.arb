@@ -2,7 +2,7 @@
   "@@locale": "en",
 
   "appTitle": "Android Labs Hub",
-  "appTagline": "Four Android labs, one modern Flutter app",
+  "appTagline": "Five Android labs, one modern Flutter app",
   "homeTitle": "Labs",
   "homeSubtitle": "Open a lab. Every card maps an Android concept to its Flutter counterpart.",
 
@@ -14,6 +14,8 @@
   "lab5CardDesc": "Read and write a file, then persist key-value data.",
   "lab6Title": "Lab 6 · SQLite",
   "lab6CardDesc": "A password-protected database list with CRUD.",
+  "lab2Title": "Lab 2 · Login",
+  "lab2CardDesc": "Three attempts to sign in — then the entrance locks.",
 
   "loading": "Loading…",
   "emptyState": "Nothing here yet",
@@ -83,6 +85,27 @@
   "settingsSaved": "Settings saved.",
   "settingsInvalidUrl": "Enter a valid https:// URL.",
   "settingsReset": "Reset to defaults",
+
+  "lab2Subtitle": "Activity ↔ route",
+  "lab2Authorization": "Authorization",
+  "lab2User": "User",
+  "lab2UserHint": "enter name",
+  "lab2PasswordHint": "enter password",
+  "lab2Login": "Login",
+  "lab2AttemptsCount": "Attempts left: {count}",
+  "@lab2AttemptsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "lab2WrongData": "Wrong data!",
+  "lab2Blocked": "The entrance is blocked!!!",
+  "lab2LoggedIn": "Login completed!",
+  "lab2Success": "You have successfully logged in!",
+  "lab2SecondNote": "Android: this is the Second activity, opened by startActivity(intent) after a correct login.",
+  "lab2SecondDetail": "Android: MainActivity checks the login and password, then runs startActivity(Intent(this, Second::class.java)). Here the same jump is context.push(Routes.lab2Success), and the back button is finish().",
+  "lab2Logout": "Log out",
+  "lab2CredentialsHint": "Demo credentials: admin / admin",
 
   "lab3Subtitle": "Fragment ↔ Widget",
   "lab3First": "First",
@@ -289,5 +312,22 @@
   "lab6Q5": "Explain the logic of read and write.",
   "lab6A5": "Write = validate the input, then insert with ContentValues and a row id returned; read = query() all rows, map each Cursor row to an object and refresh the list; clear = delete the table. ▸ Flutter: insert returns the new row id, query returns a List<Map>, deleteAll uses delete(table).",
   "lab6Q6": "What are constants used for?",
-  "lab6A6": "static final/const names for the database, the table and every column avoid typos, keep the schema in one place and make refactoring safe. ▸ Flutter: static const members of the DbHelper class."
+  "lab6A6": "static final/const names for the database, the table and every column avoid typos, keep the schema in one place and make refactoring safe. ▸ Flutter: static const members of the DbHelper class.",
+
+  "lab2Q1": "What is an Activity?",
+  "lab2A1": "A single screen of the application with its own lifecycle and layout, declared in AndroidManifest.xml. ▸ Flutter: a route/page managed by Navigator or go_router.",
+  "lab2Q2": "What is XML?",
+  "lab2A2": "A markup language that describes structured data as nested tags. ▸ Flutter: Dart code builds the same tree of objects.",
+  "lab2Q3": "What is XML used for in Android applications?",
+  "lab2A3": "Layouts (activity_main.xml), strings, colors, dimensions and the manifest — resources kept outside the code. ▸ Flutter: .arb files for text and Dart for layouts.",
+  "lab2Q4": "What is the TextView element responsible for?",
+  "lab2A4": "It displays read-only text on the screen. ▸ Flutter: the Text widget.",
+  "lab2Q5": "Where does the Second class point to the xml responsible for its Layout?",
+  "lab2A5": "Inside onCreate through setContentView(R.layout.second_activity). ▸ Flutter: the widget returned by the route''s pageBuilder.",
+  "lab2Q6": "Where are the username and password stored in the application?",
+  "lab2A6": "In the EditText fields (R.id.edit_user / R.id.edit_password); their text is read when the Login button is pressed. ▸ Flutter: TextEditingController.text.",
+  "lab2Q7": "What are val and var variables in Kotlin?",
+  "lab2A7": "val declares an immutable read-only binding, var a mutable one. ▸ Flutter/Dart: final (immutable) versus var (mutable).",
+  "lab2Q8": "What is lateinit?",
+  "lab2A8": "A promise that a non-null property will be initialized later, before its first use; accessing it earlier throws. ▸ Flutter/Dart: late final with a lazy initializer."
 }

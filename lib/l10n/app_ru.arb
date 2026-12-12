@@ -2,7 +2,7 @@
   "@@locale": "ru",
 
   "appTitle": "Android Labs Hub",
-  "appTagline": "Четыре лабораторные Android в одном современном приложении Flutter",
+  "appTagline": "Пять лабораторных Android в одном современном приложении Flutter",
   "homeTitle": "Лабораторные",
   "homeSubtitle": "Откройте лабораторную. Каждая карточка связывает понятие Android с его аналогом во Flutter.",
 
@@ -14,6 +14,8 @@
   "lab5CardDesc": "Чтение и запись файла, затем сохранение данных ключ-значение.",
   "lab6Title": "Лабораторная 6 · SQLite",
   "lab6CardDesc": "Список базы данных с CRUD под паролем.",
+  "lab2Title": "Лабораторная 2 · Вход",
+  "lab2CardDesc": "Три попытки входа — потом вход блокируется.",
 
   "loading": "Загрузка…",
   "emptyState": "Здесь пока ничего нет",
@@ -83,6 +85,27 @@
   "settingsSaved": "Настройки сохранены.",
   "settingsInvalidUrl": "Введите корректный URL https://.",
   "settingsReset": "Сбросить настройки",
+
+  "lab2Subtitle": "Activity ↔ маршрут",
+  "lab2Authorization": "Авторизация",
+  "lab2User": "Пользователь",
+  "lab2UserHint": "введите имя",
+  "lab2PasswordHint": "введите пароль",
+  "lab2Login": "Войти",
+  "lab2AttemptsCount": "Осталось попыток: {count}",
+  "@lab2AttemptsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "lab2WrongData": "Неверные данные!",
+  "lab2Blocked": "Вход заблокирован!!!",
+  "lab2LoggedIn": "Вход выполнен!",
+  "lab2Success": "Вы успешно вошли!",
+  "lab2SecondNote": "Android: это активность Second, которая открывается через startActivity(intent) после верного входа.",
+  "lab2SecondDetail": "Android: MainActivity проверяет логин и пароль и выполняет startActivity(Intent(this, Second::class.java)). Здесь тот же переход — context.push(Routes.lab2Success), а кнопка «Назад» — это finish().",
+  "lab2Logout": "Выйти",
+  "lab2CredentialsHint": "Демо-данные: admin / admin",
 
   "lab3Subtitle": "Фрагмент ↔ Виджет",
   "lab3First": "Первый",
@@ -293,5 +316,22 @@
   "lab6Q5": "Объясните логику чтения и записи.",
   "lab6A5": "Запись = проверить ввод, затем вставить через ContentValues и получить id строки; чтение = query() всех строк, преобразование каждой строки Cursor в объект и обновление списка; очистка = delete таблицы. ▸ Flutter: insert возвращает id новой строки, query — List<Map>, deleteAll использует delete(table).",
   "lab6Q6": "Для чего используются константы?",
-  "lab6A6": "static final/const имена для базы, таблицы и каждого столбца исключают опечатки, держат схему в одном месте и делают рефакторинг безопасным. ▸ Flutter: static const члены класса DbHelper."
+  "lab6A6": "static final/const имена для базы, таблицы и каждого столбца исключают опечатки, держат схему в одном месте и делают рефакторинг безопасным. ▸ Flutter: static const члены класса DbHelper.",
+
+  "lab2Q1": "Что такое Activity?",
+  "lab2A1": "Отдельный экран приложения с собственным жизненным циклом и разметкой, объявленный в AndroidManifest.xml. ▸ Flutter: маршрут/страница, которой управляют Navigator или go_router.",
+  "lab2Q2": "Что такое XML?",
+  "lab2A2": "Разметочный язык, описывающий структурированные данные вложенными тегами. ▸ Flutter: дерево объектов, собираемое кодом на Dart.",
+  "lab2Q3": "Для чего используется XML в приложениях Android?",
+  "lab2A3": "Разметки (activity_main.xml), строки, цвета, размеры и манифест — ресурсы вне кода. ▸ Flutter: файлы .arb для текста и Dart для макетов.",
+  "lab2Q4": "За что отвечает элемент TextView?",
+  "lab2A4": "Отображает текст только для чтения. ▸ Flutter: виджет Text.",
+  "lab2Q5": "К какому xml-файлу разметки относится класс Second?",
+  "lab2A5": "В onCreate через setContentView(R.layout.second_activity). ▸ Flutter: виджет, возвращаемый pageBuilder маршрута.",
+  "lab2Q6": "Где хранятся имя пользователя и пароль в приложении?",
+  "lab2A6": "В полях EditText (R.id.edit_user / R.id.edit_password); их текст читается при нажатии кнопки Login. ▸ Flutter: свойство TextEditingController.text.",
+  "lab2Q7": "Чем отличаются переменные val и var в Kotlin?",
+  "lab2A7": "val объявляет неизменяемую (только для чтения) переменную, var — изменяемую. ▸ Flutter/Dart: final и var.",
+  "lab2Q8": "Что такое lateinit?",
+  "lab2A8": "Обещание инициализировать не-null свойство позже, до первого использования; при раннем обращении будет ошибка. ▸ Flutter/Dart: late final с ленивой инициализацией."
 }

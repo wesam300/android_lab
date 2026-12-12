@@ -12,7 +12,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Android Labs Hub';
 
   @override
-  String get appTagline => 'Four Android labs, one modern Flutter app';
+  String get appTagline => 'Five Android labs, one modern Flutter app';
 
   @override
   String get homeTitle => 'Labs';
@@ -45,6 +45,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lab6CardDesc => 'A password-protected database list with CRUD.';
+
+  @override
+  String get lab2Title => 'Lab 2 · Login';
+
+  @override
+  String get lab2CardDesc =>
+      'Three attempts to sign in — then the entrance locks.';
 
   @override
   String get loading => 'Loading…';
@@ -223,6 +230,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsReset => 'Reset to defaults';
+
+  @override
+  String get lab2Subtitle => 'Activity ↔ route';
+
+  @override
+  String get lab2Authorization => 'Authorization';
+
+  @override
+  String get lab2User => 'User';
+
+  @override
+  String get lab2UserHint => 'enter name';
+
+  @override
+  String get lab2PasswordHint => 'enter password';
+
+  @override
+  String get lab2Login => 'Login';
+
+  @override
+  String lab2AttemptsCount(int count) {
+    return 'Attempts left: $count';
+  }
+
+  @override
+  String get lab2WrongData => 'Wrong data!';
+
+  @override
+  String get lab2Blocked => 'The entrance is blocked!!!';
+
+  @override
+  String get lab2LoggedIn => 'Login completed!';
+
+  @override
+  String get lab2Success => 'You have successfully logged in!';
+
+  @override
+  String get lab2SecondNote =>
+      'Android: this is the Second activity, opened by startActivity(intent) after a correct login.';
+
+  @override
+  String get lab2SecondDetail =>
+      'Android: MainActivity checks the login and password, then runs startActivity(Intent(this, Second::class.java)). Here the same jump is context.push(Routes.lab2Success), and the back button is finish().';
+
+  @override
+  String get lab2Logout => 'Log out';
+
+  @override
+  String get lab2CredentialsHint => 'Demo credentials: admin / admin';
 
   @override
   String get lab3Subtitle => 'Fragment ↔ Widget';
@@ -773,4 +829,62 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lab6A6 =>
       'static final/const names for the database, the table and every column avoid typos, keep the schema in one place and make refactoring safe. ▸ Flutter: static const members of the DbHelper class.';
+
+  @override
+  String get lab2Q1 => 'What is an Activity?';
+
+  @override
+  String get lab2A1 =>
+      'A single screen of the application with its own lifecycle and layout, declared in AndroidManifest.xml. ▸ Flutter: a route/page managed by Navigator or go_router.';
+
+  @override
+  String get lab2Q2 => 'What is XML?';
+
+  @override
+  String get lab2A2 =>
+      'A markup language that describes structured data as nested tags. ▸ Flutter: Dart code builds the same tree of objects.';
+
+  @override
+  String get lab2Q3 => 'What is XML used for in Android applications?';
+
+  @override
+  String get lab2A3 =>
+      'Layouts (activity_main.xml), strings, colors, dimensions and the manifest — resources kept outside the code. ▸ Flutter: .arb files for text and Dart for layouts.';
+
+  @override
+  String get lab2Q4 => 'What is the TextView element responsible for?';
+
+  @override
+  String get lab2A4 =>
+      'It displays read-only text on the screen. ▸ Flutter: the Text widget.';
+
+  @override
+  String get lab2Q5 =>
+      'Where does the Second class point to the xml responsible for its Layout?';
+
+  @override
+  String get lab2A5 =>
+      'Inside onCreate through setContentView(R.layout.second_activity). ▸ Flutter: the widget returned by the route\'s pageBuilder.';
+
+  @override
+  String get lab2Q6 =>
+      'Where are the username and password stored in the application?';
+
+  @override
+  String get lab2A6 =>
+      'In the EditText fields (R.id.edit_user / R.id.edit_password); their text is read when the Login button is pressed. ▸ Flutter: TextEditingController.text.';
+
+  @override
+  String get lab2Q7 => 'What are val and var variables in Kotlin?';
+
+  @override
+  String get lab2A7 =>
+      'val declares an immutable read-only binding, var a mutable one. ▸ Flutter/Dart: final (immutable) versus var (mutable).';
+
+  @override
+  String get lab2Q8 => 'What is lateinit?';
+
+  @override
+  String get lab2A8 =>
+      'A promise that a non-null property will be initialized later, before its first use; accessing it earlier throws. ▸ Flutter/Dart: late final with a lazy initializer.';
 }

@@ -56,6 +56,10 @@ abstract final class Routes {
   static const String home = '/';
   static const String settings = '/settings';
 
+  static const String lab2 = '/lab2';
+  static const String lab2Success = '/lab2/success';
+  static const String lab2Study = '/lab2/study';
+
   static const String lab3 = '/lab3';
   static const String lab3Study = '/lab3/study';
 

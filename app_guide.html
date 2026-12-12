@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Android Labs Hub — دليل شرح كل شاشة وكودها</title>
+<style>
+  :root{
+    --bg:#0f1220; --panel:#171b2e; --panel2:#1e2340; --line:#2c3357;
+    --txt:#e8ebff; --muted:#a6adde; --acc:#7c9cff; --acc2:#5ee0c0;
+    --warn:#ffb454; --err:#ff7a8a; --ok:#5ee0a0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:"Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+    line-height:1.75; font-size:16px;
+  }
+  header.hero{
+    background:linear-gradient(135deg,#3d4bd8,#8e24aa 60%,#00897b);
+    padding:44px 20px 34px; text-align:center;
+  }
+  header.hero h1{margin:0 0 8px; font-size:34px; letter-spacing:.3px}
+  header.hero p{margin:4px 0; color:#eef1ff; opacity:.95}
+  .wrap{max-width:1080px; margin:0 auto; padding:26px 18px 80px}
+  h2{
+    margin:44px 0 14px; padding:10px 16px; border-radius:14px;
+    background:linear-gradient(90deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); font-size:24px;
+  }
+  h3{margin:26px 0 10px; color:var(--acc2); font-size:19px}
+  h4{margin:18px 0 8px; color:var(--acc); font-size:16.5px}
+  p{margin:8px 0}
+  code{
+    direction:ltr; unicode-bidi:embed; font-family:Consolas,"Courier New",monospace;
+    background:#10142a; border:1px solid var(--line); border-radius:6px;
+    padding:1px 6px; font-size:14px; color:#ffd9a0;
+  }
+  pre{
+    direction:ltr; text-align:left; background:#0b0e1d; border:1px solid var(--line);
+    border-radius:12px; padding:14px 16px; overflow-x:auto; font-size:13.5px;
+    line-height:1.55; color:#d7dcff; font-family:Consolas,"Courier New",monospace;
+  }
+  pre .c{color:#6f7ab8; font-style:italic}
+  pre .k{color:#7cb2ff}
+  pre .s{color:#8ce99a}
+  table{
+    width:100%; border-collapse:collapse; margin:12px 0 18px;
+    background:var(--panel); border-radius:12px; overflow:hidden;
+    border:1px solid var(--line); font-size:14.5px;
+  }
+  th,td{border-bottom:1px solid var(--line); padding:9px 12px; text-align:right; vertical-align:top}
+  th{background:var(--panel2); color:var(--acc2); font-size:14px}
+  tr:last-child td{border-bottom:none}
+  td code{font-size:12.8px}
+  .toc{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:18px 22px; margin-top:26px;
+  }
+  .toc a{color:var(--acc); text-decoration:none; margin:0 8px; display:inline-block; padding:3px 0}
+  .toc a:hover{text-decoration:underline}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:18px 20px; margin:14px 0;
+  }
+  .badge{
+    display:inline-block; background:var(--panel2); border:1px solid var(--line);
+    color:var(--acc2); border-radius:999px; padding:2px 12px; font-size:13px; margin:2px 4px;
+  }
+  .badge.warn{color:var(--warn)} .badge.err{color:var(--err)} .badge.ok{color:var(--ok)}
+  .file{
+    direction:ltr; unicode-bidi:embed; display:inline-block; background:#10142a;
+    border:1px dashed var(--acc); color:#9fd0ff; border-radius:8px;
+    padding:2px 10px; font-family:Consolas,monospace; font-size:13.5px;
+  }
+  .note{
+    background:#221a0e; border:1px solid #6b4c1c; border-radius:12px;
+    padding:12px 16px; margin:12px 0; color:#ffd9a0;
+  }
+  .okbox{
+    background:#0f2418; border:1px solid #1f6b46; border-radius:12px;
+    padding:12px 16px; margin:12px 0; color:#a9f5cf;
+  }
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+  ul{margin:8px 0; padding-right:22px}
+  li{margin:5px 0}
+  footer{text-align:center; color:var(--muted); padding:30px 10px; font-size:14px}
+  .ltr{direction:ltr; unicode-bidi:embed; display:inline-block}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>📱 Android Labs Hub — دليل الشاشات والكود</h1>
+  <p>شرح كامل لكل شاشة، كل زر، وكل سطر مسؤول عنه — مع المقابل في Android</p>
+  <p>Flutter 3.41 · Dart 3.11 · Material 3 · Riverpod · go_router · EN/RU</p>
+</header>
+
+<div class="wrap">
+
+<div class="toc">
+  <strong>📑 المحتويات:</strong><br>
+  <a href="#s0">0 · نظرة عامة</a>
+  <a href="#s1">1 · البنية العامة</a>
+  <a href="#s2">2 · الشاشة الرئيسية</a>
+  <a href="#s3">3 · الإعدادات</a>
+  <a href="#s4">4 · المعمل 2 · الدخول</a>
+  <a href="#s5">5 · المعمل 3 · Fragments</a>
+  <a href="#s6">6 · المعمل 4 · Intent</a>
+  <a href="#s7">7 · المعمل 5 · الملفات</a>
+  <a href="#s8">8 · المعمل 6 · SQLite</a>
+  <a href="#s9">9 · شاشات الدراسة</a>
+  <a href="#s10">10 · الويدجات المشتركة</a>
+  <a href="#s11">11 · الكود الأصلي Kotlin</a>
+  <a href="#s12">12 · الترجمة</a>
+  <a href="#s13">13 · الاختبارات</a>
+  <a href="#s14">14 · وصفات تعديل سريعة</a>
+  <a href="#s15">15 · مرفق: مسارات وملفات</a>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s0">0 · نظرة عامة</h2>
+<div class="card">
+<p>تطبيق Flutter واحد يعيد تنفيذ <strong>المعاملات 2 إلى 6</strong> من واجبات Android كوحدات مستقلة تُفتح من شاشة رئيسية فيها بطاقات:</p>
+<table>
+<tr><th>المعمل</th><th>العنوان</th><th>الملف الرئيسي</th><th>المسار</th></tr>
+<tr><td>Lab 2</td><td>الدخول بتسجيل كلمة مرور (3 محاولات)</td><td><code>lib/features/lab2_login/lab2_screen.dart</code></td><td><code>/lab2</code></td></tr>
+<tr><td>Lab 3</td><td>الفراجمنت Fragments</td><td><code>lib/features/lab3_fragments/lab3_screen.dart</code></td><td><code>/lab3</code></td></tr>
+<tr><td>Lab 4</td><td>بيانات Intent Extras بين شاشتين</td><td><code>lib/features/lab4_intent/lab4_screen1.dart</code></td><td><code>/lab4</code></td></tr>
+<tr><td>Lab 5</td><td>الملفات و SharedPreferences</td><td><code>lib/features/lab5_files_prefs/lab5_screen.dart</code></td><td><code>/lab5</code></td></tr>
+<tr><td>Lab 6</td><td>قاعدة بيانات SQLite</td><td><code>lib/features/lab6_sqlite/lab6_screen.dart</code></td><td><code>/lab6</code></td></tr>
+</table>
+<p><span class="badge ok">flutter analyze: No issues found</span>
+<span class="badge ok">flutter test: 31/31 ناجح</span>
+<span class="badge">APK إصدار: 49.5MB</span>
+<span class="badge">GitHub: wesam300/android_lab</span></p>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s1">1 · البنية العامة (Architecture)</h2>
+
+<div class="card">
+<h3>1.1 الشجرة</h3>
+<pre>
+lib/
+├── app/
+│   ├── app.dart              <span class="c">// MaterialApp + ProviderScope + router</span>
+│   ├── router.dart           <span class="c">// جدول المسارات = AndroidManifest activities</span>
+│   ├── providers.dart        <span class="c">// كل الحالة: الإعدادات، الزيارة، الثيم، اللغة، القفل</span>
+│   └── theme.dart            <span class="c">// Material 3 فاتح/داكن</span>
+├── core/
+│   ├── constants/app_constants.dart   <span class="c">// المسارات + مفاتيح SharedPreferences (غير قابلة للترجمة)</span>
+│   ├── models/app_settings.dart       <span class="c">// نموذج الإعدادات + studentList</span>
+│   ├── services/
+│   │   ├── file_service.dart          <span class="c">// test.txt (مقابل openFileInput/Output)</span>
+│   │   ├── key_value_store.dart       <span class="c">// واجهة SharedPreferences</span>
+│   │   ├── password_service.dart      <span class="c">// كلمة المرور الافتراضية admin</span>
+│   │   └── screenshot_guard.dart      <span class="c">// FLAG_SECURE عبر MethodChannel</span>
+│   ├── utils/context_extensions.dart  <span class="c">// context.l10n</span>
+│   └── widgets/                       <span class="c">// LabScaffold, SectionCard, ActionButtons...</span>
+├── features/
+│   ├── home/                <span class="c">// البطاقات</span>
+│   ├── lab2_login/          <span class="c">// + study/</span>
+│   ├── lab3_fragments/      <span class="c">// + study/</span>
+│   ├── lab4_intent/         <span class="c">// screen1, screen2, flow + study/</span>
+│   ├── lab5_files_prefs/    <span class="c">// + study/</span>
+│   ├── lab6_sqlite/         <span class="c">// + study/ + data/db_helper.dart</span>
+│   └── settings/
+└── l10n/
+    ├── app_en.arb           <span class="c">// 260+ مفتاح (القالب)</span>
+    ├── app_ru.arb           <span class="c">// نفس المفاتيح بالروسية</span>
+    └── generated/           <span class="c">// output flutter gen-l10n</span>
+</pre>
+</div>
+
+<div class="card">
+<h3>1.2 جدول المسارات — <span class="file">lib/app/router.dart</span></h3>
+<p>كل <code>GoRoute</code> يقابل <code>&lt;activity&gt;</code> في ملف AndroidManifest. الانتقالات fade + انزلاق 4dp عبر الدالة <code>_fadePage</code> (سطر 24).</p>
+<table>
+<tr><th>المسار</th><th>الشاشة</th></tr>
+<tr><td><code>/</code></td><td><code>HomeScreen</code></td></tr>
+<tr><td><code>/settings</code></td><td><code>SettingsScreen</code></td></tr>
+<tr><td><code>/lab2</code> · <code>/lab2/success</code> · <code>/lab2/study</code></td><td><code>Lab2Screen</code> · <code>Lab2SuccessScreen</code> · <code>Lab2StudyScreen</code></td></tr>
+<tr><td><code>/lab3</code> · <code>/lab3/study</code></td><td><code>Lab3Screen</code> · <code>Lab3StudyScreen</code></td></tr>
+<tr><td><code>/lab4</code> · <code>/lab4/screen2</code> · <code>/lab4/study</code></td><td><code>Lab4Screen1</code> · <code>Lab4Screen2</code> · <code>Lab4StudyScreen</code></td></tr>
+<tr><td><code>/lab5</code> · <code>/lab5/study</code></td><td><code>Lab5Screen</code> · <code>Lab5StudyScreen</code></td></tr>
+<tr><td><code>/lab6</code> · <code>/lab6/study</code></td><td><code>Lab6Screen</code> · <code>Lab6StudyScreen</code></td></tr>
+</table>
+<p>المسارات نفسها معرّفة في <span class="file">lib/core/constants/app_constants.dart</span> داخل <code>class Routes</code> — لا تُكتب نصاً في أي مكان آخر.</p>
+</div>
+
+<div class="card">
+<h3>1.3 دورة البيانات</h3>
+<ul>
+<li><strong>الحالة:</strong> Riverpod — <code>settingsProvider</code> (طلاب/مجموعة/رابط/ثيم/لغة)، <code>visitedLabsProvider</code> (شارة Done)، <code>screenshotGuardProvider</code>.</li>
+<li><strong>الحفظ:</strong> كل تغيير في الإعدادات يُكتب فوراً في SharedPreferences (مع debounce 450ms في شاشة الإعدادات) — <code>_persist()</code> سطر 58.</li>
+<li><strong>النص:</strong> لا يوجد أي نص مكتوب داخل الكود — كل شيء من <code>context.l10n</code> (ملفات .arb).</li>
+</ul>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s2">2 · الشاشة الرئيسية (Home) — <span class="file">lib/features/home/home_screen.dart</span></h2>
+
+<div class="card">
+<p><strong>الهدف:</strong> تقابل <em>Launcher Activity</em> في أندرويد — تعرض بطاقة لكل معمل وتفتحه عند الضغط.</p>
+<table>
+<tr><th>العنصر</th><th>السطر</th><th>الكود</th><th>المقابل في Android</th></tr>
+<tr><td>عدد الأعمدة حسب العرض (1/2/3)</td><td>29–33</td><td><code>switch (constraints.maxWidth)</code></td><td>مجلدات <code>layout-sw600dp</code></td></tr>
+<tr><td>حلقة بناء البطاقات</td><td>39–69</td><td><code>for (i…) Row + Expanded</code></td><td><code>RecyclerView</code> / <code>GridLayout</code></td></tr>
+<tr><td><strong>ضغط البطاقة</strong></td><td>57–62</td><td><code>onTap: () { mark(id); context.push(route); }</code></td><td><code>startActivity(intent)</code></td></tr>
+<tr><td>شارة «Done» للمعمل المفتوح</td><td>208–213</td><td><code>StatusChip(label: l10n.done)</code></td><td>—</td></tr>
+<tr><td><strong>زر الإعدادات ⚙️</strong></td><td>141–154</td><td><code>IconButton → context.push(Routes.settings)</code></td><td><code>startActivity(SettingsActivity)</code></td></tr>
+<tr><td>أيقونة البطاقة terbang (Hero)</td><td>195–206</td><td><code>Hero(tag: lab.id)</code></td><td>انتقال العنصر المشترك (shared element)</td></tr>
+<tr><td>دخول متتابع للبطاقات</td><td>52</td><td><code>StaggeredEntrance(index: j)</code></td><td><code>AnimationUtils</code></td></tr>
+</table>
+<p>بطاقات المعمل تُبنى من <span class="file">lib/features/home/lab_info.dart</span> — الدالة <code>LabInfo.all(l10n)</code> تُرجع 5 بطاقات (lab2 حتى lab6) بألوان وأيقونات وعنوانين مترجمين. <strong>لإضافة معمل جديد: أضف بطاقة هنا + مساراً في router + مفاتيح ترجمة.</strong></p>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s3">3 · شاشة الإعدادات — <span class="file">lib/features/settings/settings_screen.dart</span></h2>
+
+<div class="card">
+<p><strong>الهدف:</strong> مقابل SharedPreferences في أندرويد — كل قيمة تُحفظ تلقائياً وتُقرأ عند كل تشغيل.</p>
+<table>
+<tr><th>العنصر</th><th>السطر</th><th>السلوك</th></tr>
+<tr><td>حقل «الطلاب» (بالفاصلة)</td><td>≈150</td><td><code>AppTextField</code> → <code>_scheduleSave()</code> سطر 55</td></tr>
+<tr><td>حقل «رقم المجموعة»</td><td>≈170</td><td>نفس الآليية</td></tr>
+<tr><td>حقل «رابط GitHub»</td><td>≈190</td><td>يُفحص أنه https صالح قبل الحفظ</td></tr>
+<tr><td><strong>زر Save</strong></td><td>177–178</td><td><code>_persist(feedback: true)</code> ← SnackBar «Settings saved.»</td></tr>
+<tr><td>مبدّل الثيم (System/Light/Dark)</td><td>196</td><td><code>SegmentedButton&lt;ThemeMode&gt;</code></td></tr>
+<tr><td>مبدّل اللغة (Default/English/Русский)</td><td>225</td><td><code>SegmentedButton&lt;String&gt;</code> القيم <code>'' / 'en' / 'ru'</code></td></tr>
+<tr><td><strong>زر Reset to defaults</strong></td><td>257–258</td><td><code>_reset()</code> سطر 86 مع نافذة تأكيد (95–100)</td></tr>
+</table>
+<p>الحفظ التلقائي: <code>_scheduleSave()</code> ← debounce 450ms ← <code>_persist()</code> سطر 58 يكتب عبر <code>KeyValueStore</code> (مقابل <code>edit().putString().apply()</code>).</p>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s4">4 · المعمل 2 · تسجيل الدخول — <span class="file">lib/features/lab2_login/</span></h2>
+
+<div class="card">
+<p><strong>الهدف (من ملف الواجب):</strong> شاشتان (Activity): الأولى بحقول User و Password وزر Login، والثانية تعرض «You have successfully logged in!».
+البيانات الصحيحة <code>admin/admin</code>، وكل خطأ (أو حقل فارغ) يقلل عدد المحاولات من 3، وعند الصفر يُقفل الزر و تظهر رسالة حمراء «The entrance is blocked!!!».</p>
+
+<h3>4.1 شاشة الدخول — <code>Lab2Screen</code> — <span class="file">lib/features/lab2_login/lab2_screen.dart</span></h3>
+<table>
+<tr><th>العنصر</th><th>السطر</th><th>الكود / السلوك</th><th>المقابل في الواجب (Kotlin)</th></tr>
+<tr><td>حقل User</td><td>≈125</td><td><code>AppTextField(label: l10n.lab2User)</code></td><td><code>EditText R.id.edit_user</code></td></tr>
+<tr><td>حقل Password (مخفي)</td><td>≈135</td><td><code>AppTextField(obscureText: true)</code></td><td><code>EditText inputType="textPassword"</code></td></tr>
+<tr><td>عداد المحاولات (يظهر بعد أول خطأ فقط)</td><td>≈160</td><td><code>if (_failedOnce) … l10n.lab2AttemptsCount(_remaining)</code></td><td><code>TextView attempts + numberOfAttempts (visibility=invisible)</code></td></tr>
+<tr><td>رسالة الخطأ</td><td>≈190</td><td><code>Text(l10n.lab2WrongData)</code> بالأحمر</td><td><code>Toast "Wrong data!"</code></td></tr>
+<tr><td>بانر الحظر الأحمر</td><td>≈175</td><td><code>if (_blocked) Container(errorContainer) = l10n.lab2Blocked</code></td><td><code>login_locked.setBackgroundColor(RED) = "The entrance is blocked!!!"</code></td></tr>
+<tr><td><strong>زر Login</strong></td><td>202–204</td><td><code>onPressed: _blocked ? null : _login</code> (يُعطَّل عند الحظر)</td><td><code>login.isEnabled = false</code></td></tr>
+<tr><td>أسماء طلاب المجموعة</td><td>≈110</td><td><code>StudentsBanner(names: settings.studentList)</code></td><td>مهمة إضافية: «أضف اسم أحد الطلاب»</td></tr>
+<tr><td>زر Self-Test</td><td>رأس الشاشة</td><td><code>studyRoute: Routes.lab2Study</code></td><td>أسئلة التقييم الذاتي</td></tr>
+</table>
+
+<h4>نواة المنطق — الدالة <code>_login()</code> (سطر 64):</h4>
+<pre>
+<span class="k">void</span> _login() {
+  <span class="k">final bool</span> correct = _user.text.trim() == <span class="s">'admin'</span> &amp;&amp;
+      _password.text.trim() == <span class="s">'admin'</span>;
+
+  <span class="k">if</span> (correct) {
+    <span class="c">// Toast "Login completed!" + startActivity(Intent(this, Second::class.java))</span>
+    _snack(context.l10n.lab2LoggedIn);
+    context.push(Routes.lab2Success);   <span class="c">// ← فتح الشاشة الثانية</span>
+    <span class="k">return</span>;
+  }
+
+  <span class="c">// Toast "Wrong data!" + numberOfRemainingLoginAttempts--</span>
+  setState(() {
+    _failedOnce = <span class="k">true</span>;      <span class="c">// إظهار عداد المحاولات</span>
+    _remaining--;             <span class="c">// إنقاص العداد</span>
+    <span class="k">if</span> (_remaining &lt;= 0) { _remaining = 0; _blocked = <span class="k">true</span>; }
+  });
+  _snack(context.l10n.lab2WrongData);
+}
+</pre>
+<div class="note"><strong>مطابقة بنود الواجب الستة:</strong>
+① التثبيت والتشغيل ✅ &nbsp; ② بيانات صحيحة → دخول ✅ &nbsp; ③ بيانات خاطئة → رسالة خطأ ✅ &nbsp;
+④ حقل فارغ → خطأ أيضاً (لأن <code>'' != 'admin'</code>) ✅ &nbsp; ⑤ كل خطأ ينقص العداد ✅ &nbsp; ⑥ عند 0 يُقفل الزر ✅</div>
+
+<h3>4.2 شاشة النجاح — <code>Lab2SuccessScreen</code> — <span class="file">lib/features/lab2_login/lab2_success_screen.dart</span></h3>
+<table>
+<tr><th>العنصر</th><th>السطر</th><th>الكود</th></tr>
+<tr><td>النص الكبير «You have successfully logged in!»</td><td>≈36–56</td><td><code>Container(primaryContainer) + Icon(verified_user) + Text</code></td></tr>
+<tr><td>أسماء الطلاب</td><td>≈61</td><td><code>StudentsBanner(names: settings.studentList)</code></td></tr>
+<tr><td>شرح المقابل</td><td>≈65</td><td><code>SectionCard</code> يشرح أن هذا مقابل <code>Second</code> activity</td></tr>
+<tr><td><strong>زر Log out</strong></td><td>82–83</td><td><code>OutlinedButton → context.pop()</code> (العودة لشاشة الدخول)</td></tr>
+</table>
+<p><span class="file">study/lab2_study_screen.dart</span> — شاشة التقييم الذاتي بأسئلة الواجب الثمانية (Activity, XML, TextView, Second, lateinit, val/var…) مع مقابل كل سؤال في Flutter.</p>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s5">5 · المعمل 3 · Fragments — <span class="file">lib/features/lab3_fragments/lab3_screen.dart</span></h2>
+
+<div class="card">
+<p><strong>الهدف:</strong> FragmentContainerView يعرض فرجمنتاً واحداً في كل مرة، يُبدَّلان بزرَّين + زر إضافي Toggle.</p>
+<table>
+<tr><th>العنصر</th><th>السطر</th><th>الكود</th><th>المقابل في Android</th></tr>
+<tr><td>تفعيل منع اللقطات عند الفتح</td><td>40</td><td><code>_guard.enable()</code></td><td><code>window.addFlags(FLAG_SECURE)</code></td></tr>
+<tr><td>إيقافه عند الخروج</td><td>44–48</td><td><code>_guard.disable()</code> في <code>dispose</code></td><td><code>window.clearFlags(FLAG_SECURE)</code></td></tr>
+<tr><td>دالة التبديل بإشارة واحدة</td><td>50–52</td><td><code>_toggleFragment()</code> ← <code>_currentFragment = 0↔1</code></td><td>مهمة إضافية: «تبديل بزر واحد»</td></tr>
+<tr><td>دالة الاختيار</td><td>54–57</td><td><code>_setFragment(index)</code></td><td><code>supportFragmentManager.commit { replace(...) }</code></td></tr>
+<tr><td>حاوية الفراجمنت</td><td>76–101</td><td><code>AnimatedSwitcher</code> يعرض <code>_FragmentOne</code> أو <code>_FragmentTwo</code></td><td><code>FragmentContainerView</code></td></tr>
+<tr><td><strong>زر First</strong></td><td>110–115</td><td><code>onPressed: () =&gt; _setFragment(0)</code></td><td><code>btnChecker1 → replace&lt;FirstFragment&gt;</code></td></tr>
+<tr><td><strong>زر Second</strong></td><td>116–121</td><td><code>onPressed: () =&gt; _setFragment(1)</code></td><td><code>btnChecker2 → replace&lt;SecondFragment&gt;</code></td></tr>
+<tr><td><strong>زر Toggle (إضافي)</strong></td><td>125–132</td><td><code>onPressed: _toggleFragment</code></td><td>مهمة إضافية</td></tr>
+<tr><td>شارة FLAG_SECURE</td><td>147–156</td><td><code>StatusChip(secureOn/secureOff)</code></td><td>فحص <code>window.flags</code></td></tr>
+<tr><td>بطاقة Concept Mapping</td><td>162</td><td><code>ConceptCard</code> (قابلة للطي)</td><td>شرح المفاهيم</td></tr>
+<tr><td>Fragment 1 = طلاب المجموعة</td><td>224+</td><td><code>class _FragmentOne</code></td><td>مهمة إضافية</td></tr>
+<tr><td>Fragment 2 = رقم المجموعة</td><td>308+</td><td><code>class _FragmentTwo</code></td><td>مهمة إضافية</td></tr>
+</table>
+<pre>
+<span class="c">// الفرجمنت نفسه = widget واحد، والمعاملة = تغيير رقم في setState</span>
+<span class="k">void</span> _setFragment(<span class="k">int</span> index) {
+  <span class="k">if</span> (_currentFragment == index) <span class="k">return</span>;
+  setState(() =&gt; _currentFragment = index);   <span class="c">// ← مقابل commit { replace() }</span>
+}
+</pre>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s6">6 · المعمل 4 · Intent Extras — <span class="file">lib/features/lab4_intent/</span></h2>
+
+<div class="grid2">
+<div class="card">
+<h3>6.1 الشاشة 1 — <code>Lab4Screen1</code> — <code>lab4_screen1.dart</code></h3>
+<table>
+<tr><th>العنصر</th><th>السطر</th></tr>
+<tr><td>حقل النص الأول</td><td>≈116</td></tr>
+<tr><td>حقل النص الثاني (إجباري)</td><td>≈122</td></tr>
+<tr><td><strong>زر Send</strong> → <code>_send()</code></td><td>130–131 ← الدالة 48</td></tr>
+<tr><td><strong>زر Open GitHub Repo</strong> → <code>_openGitHub()</code></td><td>137–138 ← الدالة 70</td></tr>
+<tr><td>عرض النتيجة المعادة</td><td>≈145–164 (<code>_returnedText</code> سطر 32)</td></tr>
+</table>
+<pre>
+<span class="k">Future</span>&lt;<span class="k">void</span>&gt; _send() <span class="k">async</span> {
+  <span class="k">if</span> (_first.text.trim().isEmpty || _second.text.trim().isEmpty) {
+    _snack(l10n.lab4EmptyInput);      <span class="c">// الحقل الإجباري: بدون تنقل</span>
+    <span class="k">return</span>;
+  }
+  <span class="c">// Android: startActivity(Intent().putExtra(...)) + startActivityForResult</span>
+  <span class="k">final</span> String? result = <span class="k">await</span> context.push&lt;String&gt;(
+    Routes.lab4Screen2,
+    extra: Lab4Arguments(firstText: ..., secondText: ...),
+  );
+  <span class="k">if</span> (!mounted || result == <span class="k">null</span>) <span class="k">return</span>;
+  setState(() =&gt; _returnedText = result);   <span class="c">// ← onActivityResult</span>
+}
+</pre>
+</div>
+
+<div class="card">
+<h3>6.2 الشاشة 2 — <code>Lab4Screen2</code> — <code>lab4_screen2.dart</code></h3>
+<table>
+<tr><th>العنصر</th><th>السطر</th></tr>
+<tr><td>عرض الـ extras المستلمة (<code>_ReceivedTile</code>)</td><td>91–102 (الكلاس 163)</td></tr>
+<tr><td>أسماء طلاب المجموعة</td><td>106–121</td></tr>
+<tr><td>حقل «إرسال النتيجة»</td><td>≈131</td></tr>
+<tr><td><strong>زر Send back</strong> → <code>_sendBack()</code></td><td>139–140 ← الدالة 45</td></tr>
+<tr><td><strong>زر Exit</strong> → <code>_exit()</code> (أيضاً في الشريط 81–82)</td><td>148–149 ← الدالة 57</td></tr>
+</table>
+<pre>
+<span class="k">void</span> _sendBack() {
+  <span class="k">final</span> String value = _reply.text.trim();
+  <span class="k">if</span> (value.isEmpty) { _snack(context.l10n.lab4EmptyInput); <span class="k">return</span>; }
+  <span class="k">if</span> (context.canPop()) {
+    context.pop&lt;String&gt;(value);   <span class="c">// ← setResult(value) + finish()</span>
+  }
+}
+<span class="c">// _exit() → context.pop() بدون نتيجة ← finish() بدون setResult</span>
+</pre>
+</div>
+</div>
+
+<div class="card">
+<p><strong>شريط تدفق البيانات</strong> (<code>lab4_flow.dart</code>): <code>putExtra → route arguments → pop(result) → onActivityResult</code>.</p>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s7">7 · المعمل 5 · الملفات و SharedPreferences — <span class="file">lib/features/lab5_files_prefs/lab5_screen.dart</span></h2>
+
+<div class="card">
+<table>
+<tr><th>العنصر</th><th>السطر</th><th>الدالة / الكود</th><th>المقابل في Android</th></tr>
+<tr><td>تحميل القيم المحفوظة عند الفتح</td><td>63–66</td><td><code>initState</code>: passview + name + age + confidential</td><td><code>SharedPreferences.getString</code></td></tr>
+<tr><td><strong>زر Write</strong></td><td>245–246</td><td><code>_writeFile()</code> سطر 101 — يكتب <code>test.txt</code> ويعرض SnackBar</td><td><code>openFileOutput("test.txt")</code></td></tr>
+<tr><td><strong>زر Read</strong></td><td>250–251</td><td><code>_readFile()</code> سطر 120 — يفرّق بين <code>missing / empty / success</code></td><td><code>openFileInput("test.txt")</code></td></tr>
+<tr><td>حقل Passview + أيقونة العين</td><td>149 / 309–318</td><td><code>_onPassviewChanged</code> يحفظ تلقائياً أثناء الكتابة</td><td><code>TextWatcher → putString</code></td></tr>
+<tr><td>حقول Name / Age</td><td>160</td><td><code>_onProfileChanged</code> مع فحص أن العمر رقم صحيح (خطأ سطري <code>_ageError</code>)</td><td><code>SharedPreferences</code></td></tr>
+<tr><td>حفظ المعلومات السرية</td><td>174</td><td><code>_onConfidentialChanged</code></td><td><code>putString</code></td></tr>
+<tr><td><strong>زر Unlock</strong> (المنطقة المحمية)</td><td>443–444</td><td><code>_unlock()</code> سطر 185 — كلمة مرور خاطئة ← رسالة + <code>ShakeWidget</code></td><td>فحص كلمة المرور</td></tr>
+<tr><td><strong>زر Lock again</strong></td><td>498–499</td><td><code>_lock()</code> سطر 201</td><td>إعادة القفل</td></tr>
+<tr><td>تمرير المحتوى + إخفاء ActionBar</td><td>الهيكل</td><td><code>LabScaffold(scrollable: true)</code> بدون AppBar</td><td>مهمة إضافية</td></tr>
+</table>
+<pre>
+<span class="k">Future</span>&lt;<span class="k">void</span>&gt; _writeFile() <span class="k">async</span> {
+  <span class="k">if</span> (_fileInput.text.trim().isEmpty) { _snack(l10n.lab5EnterText); <span class="k">return</span>; }
+  <span class="k">await</span> _fileService.write(_fileInput.text);   <span class="c">// File(...).writeAsString()</span>
+  _snack(context.l10n.lab5Written);
+}
+</pre>
+<p>الخدمة: <span class="file">lib/core/services/file_service.dart</span> (مسار التطبيق الخاص عبر <code>path_provider</code>) — مقابل <code>context.filesDir</code>.</p>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s8">8 · المعمل 6 · SQLite — <span class="file">lib/features/lab6_sqlite/</span></h2>
+
+<div class="card">
+<h3>8.1 قاعدة البيانات — <span class="file">data/db_helper.dart</span></h3>
+<table>
+<tr><th>العنصر</th><th>القيمة / الدالة</th><th>المقابل في الواجب</th></tr>
+<tr><td>اسم القاعدة</td><td><code>databaseName = 'peopleListDB.db'</code></td><td><code>DATABASE_NAME</code></td></tr>
+<tr><td>الجدول</td><td><code>tableName = 'peopleList'</code> · <code>databaseVersion = 1</code></td><td><code>TABLE_PEOPLE / DATABASE_VERSION</code></td></tr>
+<tr><td>الأعمدة</td><td><code>_id INTEGER PRIMARY KEY AUTOINCREMENT · name TEXT · surname TEXT</code></td><td>نفسها تماماً</td></tr>
+<tr><td>الإنشاء/الترقية</td><td><code>_onCreate</code> / <code>_onUpgrade</code></td><td><code>SQLiteOpenHelper.onCreate/onUpgrade</code></td></tr>
+<tr><td>إدراج</td><td><code>insertPerson(name, surname)</code></td><td><code>db.insert</code> + ContentValues</td></tr>
+<tr><td>قراءة</td><td><code>readAll() → List&lt;Person&gt;</code></td><td><code>db.query</code> + Cursor</td></tr>
+<tr><td>تعديل (مهمة إضافية)</td><td><code>updatePerson(id, name, surname)</code></td><td><code>db.update</code></td></tr>
+<tr><td>حذف صف / مسح الكل</td><td><code>deletePerson(id)</code> / <code>clear()</code></td><td><code>db.delete</code></td></tr>
+<tr><td>تحويل صف ← كائن</td><td><code>Person.fromRow(Map)</code></td><td>قراءة الـ Cursor</td></tr>
+</table>
+
+<h3>8.2 الشاشة — <code>Lab6Screen</code> — <code>lab6_screen.dart</code></h3>
+<table>
+<tr><th>العنصر</th><th>السطر</th><th>الكود</th><th>الملاحظات</th></tr>
+<tr><td>تفعيل FLAG_SECURE</td><td>62 / إيقاف 84</td><td><code>_guard.enable()/disable()</code></td><td>مهمة إضافية</td></tr>
+<tr><td>شاشة القفل</td><td>299+</td><td><code>if (!_unlocked) …</code></td><td>الإدخال محمي بكلمة مرور</td></tr>
+<tr><td><strong>زر Unlock</strong></td><td>386–387</td><td><code>_unlock()</code> سطر 102 — الافتراضي <code>admin</code></td><td>من SharedPreferences</td></tr>
+<tr><td><strong>زر Change Password</strong></td><td>392–393</td><td><code>_changePassword()</code> سطر 126 ← <code>ChangePasswordDialog</code></td><td>قديم/جديد/تأكيد</td></tr>
+<tr><td><strong>زر Lock</strong></td><td>308–309</td><td><code>_lock()</code> سطر 118</td><td>إعادة القفل</td></tr>
+<tr><td>حقول Name / Surname</td><td>≈410–440</td><td><code>_name / _surname</code></td><td>يُفرَّغان بعد كل إدراج</td></tr>
+<tr><td><strong>زر Write</strong></td><td>443–444</td><td><code>_write()</code> سطر 164</td><td>فحص الفراغ ← <code>insertPerson</code> ← مسح الحقول ← <code>_loadRecords()</code></td></tr>
+<tr><td><strong>زر Read</strong></td><td>448–449</td><td><code>_loadRecords()</code> سطر 137</td><td>قائمة أو «Database is empty»</td></tr>
+<tr><td><strong>زر Clear</strong></td><td>453–454</td><td><code>_clear()</code> سطر 188 ← نافذة تأكيد (198–203)</td><td>مسح الجدول كاملاً</td></tr>
+<tr><td>قائمة السجلات + سحب للحذف</td><td>≈478</td><td><code>Dismissible + _delete()</code> سطر 225</td><td>حذف صف واحد</td></tr>
+<tr><td><strong>زر ✏️ تعديل</strong> (مهمة إضافية)</td><td>638–639</td><td><code>_edit()</code> سطر 237 ← <code>_EditRecordDialog</code> (666) ← <code>_submit()</code> 689 ← <code>updatePerson</code></td><td>زر التأكيد 741–742</td></tr>
+<tr><td><strong>زر 🗑️ حذف الصف</strong></td><td>649–650</td><td><code>_delete(person)</code></td><td>أيقونة داخل الصف</td></tr>
+<tr><td>قسم القيمة الإضافية (Key/Value)</td><td>≈524–560</td><td><code>_saveExtra()</code> سطر 261 ← زر 559–560</td><td>تبقى بعد إعادة التشغيل</td></tr>
+<tr><td>أسماء الطلاب أعلى القائمة</td><td>297</td><td><code>StudentsBanner</code></td><td>مهمة إضافية</td></tr>
+</table>
+<pre>
+<span class="k">Future</span>&lt;<span class="k">void</span>&gt; _write() <span class="k">async</span> {
+  <span class="k">if</span> (name.isEmpty || surname.isEmpty) { _snack(l10n.lab6Required); <span class="k">return</span>; }
+  <span class="k">await</span> _db.insertPerson(name: name, surname: surname);
+  _name.clear();  _surname.clear();          <span class="c">// بنود الواجب: تفريغ الحقول</span>
+  _snack(context.l10n.lab6Inserted);
+  <span class="k">await</span> _loadRecords();
+}
+</pre>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s9">9 · شاشات الدراسة (Self-Test)</h2>
+<div class="card">
+<p>كل معمل له زر <strong>Self-Test</strong> في رأسه (<code>studyRoute</code> في <code>LabScaffold</code>) يفتح شاشة أسئلة من ملف الواجب.</p>
+<table>
+<tr><th>الملف</th><th>عدد الأسئلة</th></tr>
+<tr><td><code>lib/features/lab2_login/study/lab2_study_screen.dart</code></td><td>8 (أسئلة المعمل 2)</td></tr>
+<tr><td><code>lib/features/lab3_fragments/study/lab3_study_screen.dart</code></td><td>5</td></tr>
+<tr><td><code>lib/features/lab4_intent/study/lab4_study_screen.dart</code></td><td>4</td></tr>
+<tr><td><code>lib/features/lab5_files_prefs/study/lab5_study_screen.dart</code></td><td>7</td></tr>
+<tr><td><code>lib/features/lab6_sqlite/study/lab6_study_screen.dart</code></td><td>6</td></tr>
+</table>
+<p>كل شاشة تستخدم الويدجت المشترك <code>StudyScreen</code> (<span class="file">lib/core/widgets/study_screen.dart</span>) بوضعين: <strong>Cards</strong> (بطاقات قابلة للتمديد) و <strong>Quiz</strong> (اختبار ببطاقات). كل إجابة تنتهي بـ <code>▸ Flutter: …</code> لشرح المقابل.</p>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s10">10 · الويدجات المشتركة — <span class="file">lib/core/widgets/</span></h2>
+<div class="card">
+<table>
+<tr><th>الويدجت</th><th>الملف</th><th>الوظيفة</th></tr>
+<tr><td><code>LabScaffold</code></td><td><code>lab_scaffold.dart</code></td><td>هيكل كل شاشة: رأس متدرج + زر رجوع + زر Self-Test + أيقونة Hero + منطقة محتوى قابلة للتمرير. مقابل إخفاء ActionBar وبناء Header يدوي.</td></tr>
+<tr><td><code>SectionCard</code></td><td><code>section_card.dart</code></td><td>بطاقة بعنوان + أيقونة (مقابل <code>Card</code> + عنوان في XML)</td></tr>
+<tr><td><code>StatusChip</code></td><td><code>section_card.dart</code></td><td>شارة صغيرة بأربعة ألوان (محايد/إيجابي/تحذير/خطأ)</td></tr>
+<tr><td><code>ActionButtons</code></td><td><code>action_buttons.dart</code></td><td>صف أزرار يتحول عمودياً تحت عرض 400px — <strong>حل مشكلة Overflow</strong></td></tr>
+<tr><td><code>AppTextField</code></td><td><code>app_text_field.dart</code></td><td>حقل نصي موسوم بارتفاع لمس 48dp</td></tr>
+<tr><td><code>StudentsBanner</code></td><td><code>students_banner.dart</code></td><td>بانر أسماء الطلاب من الإعدادات (معمول في 5 شاشات)</td></tr>
+<tr><td><code>StudyScreen</code></td><td><code>study_screen.dart</code></td><td>وضع البطاقات والاختبار</td></tr>
+<tr><td><code>ConceptCard</code></td><td><code>concept_card.dart</code></td><td>بطاقة «Concept Mapping» القابلة للطي</td></tr>
+<tr><td><code>ShakeWidget</code></td><td><code>shake_widget.dart</code></td><td>اهتزاز عند كلمة مرور خاطئة (معمول في 5 و6)</td></tr>
+<tr><td><code>StaggeredEntrance</code></td><td><code>staggered_entrance.dart</code></td><td>دخول متتابع للبطاقات</td></tr>
+<tr><td><code>ErrorStateView / EmptyStateView</code></td><td><code>state_views.dart</code></td><td>حالات الخطأ والفراغ</td></tr>
+</table>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s11">11 · الكود الأصلي الوحيد — <span class="file">android/app/src/main/kotlin/.../MainActivity.kt</span></h2>
+<div class="card">
+<p>التطبيق Flutter يُستضاف داخل Activity واحدة، والشيفرة الأصلية الوحيدة هي <strong>FLAG_SECURE</strong> (مطلب المعمل 1 و3 و6):</p>
+<pre>
+<span class="k">class</span> MainActivity : FlutterActivity() {
+    <span class="k">override fun</span> configureFlutterEngine(flutterEngine: FlutterEngine) {
+        <span class="k">super</span>.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_NAME)
+            .setMethodCallHandler { call, result -&gt;
+                <span class="k">when</span> (call.method) {
+                    METHOD_SET_SECURE -&gt; {
+                        <span class="k">val</span> enabled = call.argument&lt;Boolean&gt;(<span class="s">"enabled"</span>) ?: <span class="k">false</span>
+                        runOnUiThread {
+                            <span class="k">if</span> (enabled)
+                                window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                            <span class="k">else</span>
+                                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                        }
+                        result.success(<span class="k">true</span>)
+                    }
+                    <span class="k">else</span> -&gt; result.notImplemented()
+                }
+            }
+    }
+    <span class="k">override fun</span> onDestroy() {
+        window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)  <span class="c">// لا نتركه بعد الخروج</span>
+        <span class="k">super</span>.onDestroy()
+    }
+}
+</pre>
+<p><strong>الطرف الدارت:</strong> <span class="file">lib/core/services/screenshot_guard.dart</span> — <code>ScreenshotGuard.enable()/disable()</code> يستدعي <code>MethodChannel("android_labs_hub/main")</code> ب METHOD <code>setSecure</code>. الأسماء متطابقة مع <code>AppConstants.methodChannelName</code>.</p>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s12">12 · الترجمة (Localization)</h2>
+<div class="card">
+<ul>
+<li><strong>لا يوجد أي نص مكتوب في الكود</strong> — كل عنوان وزر ورسالة يأتي من <code>context.l10n</code>.</li>
+<li>الملفات: <span class="file">lib/l10n/app_en.arb</span> (القالب، ~260 مفتاح) و <span class="file">lib/l10n/app_ru.arb</span> (نفس المفاتيح). <strong>لا يوجد أي ذكر للعربية.</strong></li>
+<li>الإعدادات: <code>''</code> = لغة الجهاز، <code>'en'</code>، <code>'ru'</code>.</li>
+<li>بعد أي تعديل في ملف arb شغّل: <code>flutter gen-l10n</code>.</li>
+<li>القيم ذات المعاملات مثل <code>lab2AttemptsCount</code> تُعرّف بـ <code>@</code> مع <code>placeholders</code> (انظر السطر 120 من app_en.arb).</li>
+<li>الاقتباسات داخل النصوص تُهرب بكرر الفاصلة <code>''</code> (مثل <code>route''s</code>) حسب <code>use-escaping: true</code> في <code>l10n.yaml</code>.</li>
+</ul>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s13">13 · الاختبارات — <span class="file">test/</span> (31 اختبار)</h2>
+<div class="card">
+<table>
+<tr><th>الملف</th><th>ماذا يغطي</th><th>عدد</th></tr>
+<tr><td><code>db_helper_test.dart</code></td><td>مخطط القاعدة، onCreate/onUpgrade، إدراج/قراءة/تعديل/حذف/مسح (sqflite_common_ffi)</td><td>12</td></tr>
+<tr><td><code>password_service_test.dart</code></td><td>الافتراضي admin، تغيير، تحقق، مسافات</td><td>4</td></tr>
+<tr><td><code>lab2_widget_test.dart</code></td><td>نجاح الدخول ← شاشة الثانية، خطأ/فراغ ← إنقاص المحاولات، 3 أخطاء ← قفل الزر</td><td>4</td></tr>
+<tr><td><code>lab3_widget_test.dart</code></td><td>تبديل الفرجمنت + زر Toggle</td><td>3</td></tr>
+<tr><td><code>lab4_widget_test.dart</code></td><td>مرور الـ extras، إرجاع النتيجة، الحقل الإجباري</td><td>2</td></tr>
+<tr><td><code>overflow_test.dart</code></td><td>كل الشاشات بعرض 320px بالإنجليزية والروسية — لا يوجد فيض، بما فيها حالة حظر المعمل 2 وتعديل سجل المعمل 6</td><td>2</td></tr>
+<tr><td><code>widget_test.dart</code></td><td>الشاشة الرئيسية تعرض البطاقات الخمس</td><td>1</td></tr>
+</table>
+<pre>
+flutter analyze    <span class="c"># No issues found!</span>
+flutter test       <span class="c"># 31 passed</span>
+flutter build apk --release
+</pre>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s14">14 · وصفات تعديل سريعة (لو طلب الأستاذ تعديلاً)</h2>
+
+<div class="card">
+<h4>🔧 «غيّر نص الزر / أضف رسالة»</h4>
+<p>1) أضف المفتاح في <code>app_en.arb</code> و<code>app_ru.arb</code> ← 2) <code>flutter gen-l10n</code> ← 3) استدعِ <code>context.l10n.yourKey</code> في الودجت. لا تكتب نصاً مباشراً أبداً.</p>
+
+<h4>🎨 «غيّر الألوان / الثيم»</h4>
+<p>ألوان الهيدر والبطاقات من <code>Theme.of(context).colorScheme</code> — المصدر في <span class="file">lib/app/theme.dart</span> (Material 3 seed). ألوان بطاقة معمل بعينه: <code>lab_info.dart</code> داخل <code>colors: [Color(0xFF...), Color(0xFF...)]</code>.</p>
+
+<h4>🔢 «غيّر عدد محاولات الدخول من 3 إلى 5»</h4>
+<p>ثابت واحد فقط في <code>lab2_screen.dart</code> سطر 40: <code>static const int _maxAttempts = 3;</code> ← غيّره إلى 5. كل شيء (العداد، القفل) مشتق منه.</p>
+
+<h4>🔑 «غيّر كلمة المرور الافتراضية»</h4>
+<p>في <code>AppConstants.defaultPassword = 'admin'</code> (<code>app_constants.dart</code> سطر 38) — تُستخدم في Lab 5 و Lab 6. أما بيانات دخول المعمل 2 فثابتا <code>_correctUser/_correctPassword</code> في أعلى <code>lab2_screen.dart</code>.</p>
+
+<h4>➕ «أضف حقل جديداً في شاشة ما»</h4>
+<p><code>AppTextField(label: context.l10n.xxx, controller: _xxx)</code> داخل نفس الـ Column + إن كان يُحفظ: أضف مفتاحاً في <code>AppConstants</code> واحفظه عبر <code>_prefs.writeString(...)</code> (انظر نمط <code>_saveExtra</code> في Lab 6).</p>
+
+<h4>➕ «أضف زراً جديداً»</h4>
+<p>استخدم <code>ActionButtons(children: [...])</code> لضمان عدم الفيض على الشاشات الضيقة، ثم <code>FilledButton.icon / OutlinedButton.icon</code> مع <code>onPressed</code>.</p>
+
+<h4>🧩 «أضف معملاً جديداً كاملاً»</h4>
+<p>5 خطوات: ① بطاقة في <code>lab_info.dart</code> ② مساران في <code>app_constants.dart</code> (<code>Routes</code>) ③ route في <code>router.dart</code> ④ مجلد <code>features/labN_*/</code> بشاشته وشاشة دراسته ⑤ مفاتيح العنوان والوصف في ملفي .arb + <code>flutter gen-l10n</code>.</p>
+
+<h4>❓ «أضف سؤالاً لشاشة الدراسة»</h4>
+<p>أضف <code>labXQn</code> و <code>labXAn</code> في ملفي arb (مع النسخة الروسية) ← <code>gen-l10n</code> ← <code>StudyQuestion(question: l10n.labXQn, answer: l10n.labXAn)</code> في ملف <code>study/labX_study_screen.dart</code>.</p>
+
+<h4>🖼️ «أضف منع اللقطات لشاشة أخرى»</h4>
+<p>سطران فقط داخل <code>StatefulWidget</code>: في <code>initState</code> → <code>ref.read(screenshotGuardProvider).enable()</code> وفي <code>dispose</code> → <code>.disable()</code> (كما في Lab 3 سطر 40 و Lab 6 سطر 62).</p>
+
+<h4>🌐 «أضف لغة ثالثة»</h4>
+<p>أنشئ <code>app_XX.arb</code> بنفس مفاتيح القالب ← <code>flutter gen-l10n</code> ← أضف قيمة الخيار في <code>settings_screen.dart</code> (مبدّل اللغة سطر 225).</p>
+</div>
+
+<!-- ==================================================================== -->
+<h2 id="s15">15 · مرفق: أوامر التشغيل</h2>
+<div class="card">
+<pre>
+flutter pub get
+flutter gen-l10n          <span class="c"># بعد أي تعديل في .arb</span>
+flutter analyze           <span class="c"># No issues found!</span>
+flutter test              <span class="c"># 31 passed</span>
+flutter run               <span class="c"># من D:\Mster\android_labs_hub (مسار ASCII)</span>
+flutter build apk --release   <span class="c"># build/app/outputs/flutter-apk/app-release.apk</span>
+git add -A &amp;&amp; git commit -m "..." &amp;&amp; git push   <span class="c"># github.com/wesam300/android_lab</span>
+</pre>
+<div class="note"><strong>ملاحظة مهمة على الجهاز:</strong> المجلد الأصلي للمشروع يحتوي أحرفاً سيريلية، وأدوات أندرويد (aapt/Gradle) لا تقرأها بترميز النظام الحالي — لذلك يُشغَّل <code>flutter run</code> دائماً من الجسر <code>D:\Mster\android_labs_hub</code> (نفس الملفات تماماً).</div>
+</div>
+
+<footer>
+  Android Labs Hub · دليل الشاشات والكود · يُحدَّث تلقائياً مع المشروع<br>
+  GitHub: <span class="ltr">github.com/wesam300/android_lab</span>
+</footer>
+
+</div>
+</body>
+</html>
