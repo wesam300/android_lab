@@ -17,6 +17,11 @@ localization (no Arabic anywhere).
 | Theming | Material 3, light + dark, seeded palette |
 | Native code | One `MethodChannel` in `MainActivity.kt` for `FLAG_SECURE` |
 
+> 📖 **Screen-by-screen + code walkthrough:** open [`app_guide.html`](app_guide.html)
+> in any browser — it explains every screen, every button, the exact file/line
+> that implements it, its Android counterpart, and quick recipes for modifying
+> anything (in Arabic).
+
 ---
 
 ## 1. What is inside
